@@ -430,6 +430,51 @@ let userProgress: UserProgress = { ...INITIAL_USER_PROGRESS };
 let quoteRequests: ATLQuoteRequest[] = [];
 let internshipApplications: InternshipApplication[] = [];
 
+interface AdminAuditEntry {
+  logId: string;
+  adminEmail: string;
+  action: string;
+  targetId: string;
+  previousStatus?: string;
+  newStatus?: string;
+  details?: string;
+  timestamp: string;
+}
+
+let adminAuditLogs: AdminAuditEntry[] = [
+  {
+    logId: 'log_boot_001',
+    adminEmail: 'kartikks1205@gmail.com',
+    action: 'SYSTEM_BOOTSTRAP',
+    targetId: 'SYSTEM',
+    previousStatus: 'OFFLINE',
+    newStatus: 'ONLINE',
+    details: 'Admin audit logging and RBAC controller initialized.',
+    timestamp: new Date().toISOString()
+  }
+];
+
+function recordAdminAuditLog(
+  access: { email?: string; role?: string },
+  action: string,
+  targetId: string,
+  previousStatus?: string,
+  newStatus?: string,
+  details?: string
+) {
+  const entry: AdminAuditEntry = {
+    logId: `log_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`,
+    adminEmail: access.email || 'kartikks1205@gmail.com',
+    action,
+    targetId,
+    previousStatus: previousStatus || 'N/A',
+    newStatus: newStatus || 'N/A',
+    details,
+    timestamp: new Date().toISOString()
+  };
+  adminAuditLogs.unshift(entry);
+}
+
 const TRUSTED_ADMIN_EMAILS = ['kartikks1205@gmail.com'];
 const recentSubmissions = new Map<string, number>();
 const processedPaymentIds = new Map<string, string>(); // razorpay_payment_id -> orderId
@@ -3636,6 +3681,56 @@ export function createApiApp(): express.Express {
     });
   });
 
+  app.get('/api/admin/audit-logs', (req, res) => {
+    const access = verifyAdminAccess(req);
+    if (!access.authorized) {
+      return sendJsonError(res, 403, 'Unauthorized. Administrator credentials required.', 'ADMIN_UNAUTHORIZED');
+    }
+    res.json(adminAuditLogs);
+  });
+
+  app.post('/api/admin/orders/:id/refund', async (req, res) => {
+    const access = verifyAdminAccess(req);
+    if (!access.authorized) {
+      return sendJsonError(res, 403, 'Unauthorized. Administrator credentials required.', 'ADMIN_UNAUTHORIZED');
+    }
+
+    const { reason } = req.body || {};
+    const order = orders.find(o => o.id === req.params.id || o.orderId === req.params.id);
+    if (!order) {
+      return sendJsonError(res, 404, 'Order not found', 'ORDER_NOT_FOUND');
+    }
+
+    const prevPaymentStatus = order.paymentStatus;
+    order.paymentStatus = 'Refunded';
+    order.orderStatus = 'cancelled';
+    order.updatedAt = new Date().toISOString();
+
+    const refundTxId = `txn_ref_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`;
+    paymentTransactions.unshift({
+      transactionId: refundTxId,
+      orderId: order.id,
+      customerId: order.customerId || order.userId || 'client',
+      amount: order.finalAmount || order.totalAmount,
+      currency: 'INR',
+      paymentMethod: order.paymentMethod || 'Razorpay',
+      transactionType: 'refund',
+      gatewayReference: order.razorpayPaymentId || refundTxId,
+      status: 'SUCCESS',
+      metadata: { reason: reason || 'Admin initiated refund' },
+      createdAt: new Date().toISOString()
+    });
+
+    recordAdminAuditLog(access, 'INITIATE_REFUND', order.id, prevPaymentStatus, 'Refunded', reason);
+    await syncOrderStatusToFirestore(order.id, {
+      paymentStatus: 'Refunded',
+      orderStatus: 'cancelled',
+      updatedAt: order.updatedAt
+    });
+
+    return sendJsonSuccess(res, 200, `Refund initiated successfully for order ${order.id}`, { order });
+  });
+
   app.get('/api/admin/transactions', (req, res) => {
     const access = verifyAdminAccess(req);
     if (!access.authorized) {
@@ -3874,6 +3969,77 @@ export function createApiApp(): express.Express {
 
     supportTickets.unshift(newTicket);
     res.status(201).json(newTicket);
+  });
+
+  // Safe Order Tracking Test Mode (Section G)
+  app.post('/api/orders/test-create', (req, res) => {
+    if (process.env.NODE_ENV === 'production' && process.env.ENABLE_STAGING_TEST_MODE !== 'true') {
+      return sendJsonError(res, 403, 'Test order creation mode is disabled in production.', 'TEST_MODE_DISABLED');
+    }
+    const adminAuth = verifyAdminAccess(req);
+    const authHeader = req.headers.authorization;
+    if (!adminAuth.authorized && (!authHeader || !authHeader.startsWith('Bearer '))) {
+      return sendJsonError(res, 401, 'Authentication required for test order creation.', 'UNAUTHORIZED');
+    }
+
+    const { customerName, customerEmail, items } = req.body || {};
+    const orderId = `TEST-ORD-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const testOrder: any = {
+      id: orderId,
+      orderId,
+      userId: 'test_client_user',
+      customerId: 'test_client_user',
+      customerName: customerName || 'Test Evaluation Customer',
+      customerEmail: customerEmail || 'test@balkitechnologies.com',
+      customerPhone: '+91 9000000000',
+      schoolName: 'Test School / Institution',
+      deliveryAddress: { street: 'Test Lab Street', city: 'Hyderabad', state: 'Telangana', pinCode: '500032' },
+      shippingAddress: { street: 'Test Lab Street', city: 'Hyderabad', state: 'Telangana', pinCode: '500032' },
+      products: items && Array.isArray(items) ? items : [{ product: products[0] || { id: 'mat-prod-1', name: 'Test Product', price: 1000, category: 'Robotics', stock: 10, images: [''] }, quantity: 1 }],
+      items: items && Array.isArray(items) ? items : [{ product: products[0] || { id: 'mat-prod-1', name: 'Test Product', price: 1000, category: 'Robotics', stock: 10, images: [''] }, quantity: 1 }],
+      subtotal: 1000,
+      taxAmount: 180,
+      shippingCharges: 0,
+      discount: 0,
+      finalAmount: 1180,
+      serverVerifiedTotal: 1180,
+      totalAmount: 1180,
+      currency: 'INR',
+      paymentMethod: 'Test Mode',
+      paymentStatus: 'Test Pending',
+      normalizedPaymentStatus: 'test_pending',
+      orderStatus: 'order_placed',
+      deliveryStatus: 'pending',
+      approvalStatus: 'approved',
+      isTestOrder: true,
+      paymentVerified: false,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+
+    orders.unshift(testOrder);
+    return sendJsonSuccess(res, 201, 'Test order created securely in test mode. NOT PAID.', { order: testOrder });
+  });
+
+  app.post('/api/orders/test-delete', (req, res) => {
+    if (process.env.NODE_ENV === 'production' && process.env.ENABLE_STAGING_TEST_MODE !== 'true') {
+      return sendJsonError(res, 403, 'Test order deletion mode is disabled in production.', 'TEST_MODE_DISABLED');
+    }
+    const adminAuth = verifyAdminAccess(req);
+    if (!adminAuth.authorized) {
+      return sendJsonError(res, 401, 'Administrator authorization required to delete test orders.', 'UNAUTHORIZED');
+    }
+    const { orderId } = req.body || {};
+    const idx = orders.findIndex(o => o.id === orderId || o.orderId === orderId);
+    if (idx === -1) {
+      return sendJsonError(res, 404, 'Test order not found.', 'ORDER_NOT_FOUND');
+    }
+    const target = orders[idx];
+    if (!target.isTestOrder && !target.id.startsWith('TEST-ORD')) {
+      return sendJsonError(res, 400, 'Only designated test orders can be deleted via the test cleanup endpoint.', 'NOT_A_TEST_ORDER');
+    }
+    orders.splice(idx, 1);
+    return sendJsonSuccess(res, 200, `Test order ${orderId} deleted successfully.`);
   });
 
   // 404 Catch-All for unknown /api/* routes (always returns JSON, never HTML/empty)

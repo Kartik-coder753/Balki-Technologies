@@ -191,8 +191,8 @@ export interface Order {
   totalAmount: number;
   currency?: string;
   paymentMethod: PaymentMethod;
-  paymentStatus: 'Pending' | 'Paid' | 'PO Approved (Net 30)' | 'Payment Pending' | 'Refunded' | 'Failed';
-  normalizedPaymentStatus?: 'pending' | 'paid' | 'failed';
+  paymentStatus: 'Pending' | 'Paid' | 'PO Approved (Net 30)' | 'Payment Pending' | 'Refunded' | 'Failed' | 'Test Pending';
+  normalizedPaymentStatus?: 'pending' | 'paid' | 'failed' | 'test_pending';
   orderStatus: OrderStatus;
   deliveryStatus?: 'pending' | 'processing' | 'delivering' | 'delivered';
   approvalStatus: OrderApprovalStatus;
@@ -218,6 +218,7 @@ export interface Order {
   paymentReference?: string;
   notes?: string;
   deliveryOtp?: string;
+  isTestOrder?: boolean;
 }
 
 export interface OrderRequest {
