@@ -555,3 +555,32 @@ export interface CompanyUpdate {
   };
 }
 
+export interface BlogArticle {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  content: string;
+  category: 
+    | 'Robotics & Automation' 
+    | 'Artificial Intelligence' 
+    | 'ATL Labs & STEM Education' 
+    | 'Clean Energy' 
+    | 'Innovation & Research' 
+    | 'Projects & Case Studies' 
+    | 'Events & Company Updates'
+    | 'Atal Labs' 
+    | 'STEM Education' 
+    | 'Industry 4.0' 
+    | 'Social Updates';
+  author: string;
+  authorRole: string;
+  publishDate: string;
+  readTime: string;
+  imageUrl: string;
+  featured?: boolean;
+  tags: string[];
+  likes: number;
+  bookmarked?: boolean;
+}
+
