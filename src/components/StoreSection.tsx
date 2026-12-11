@@ -45,6 +45,7 @@ interface StoreSectionProps {
   onAddReview?: (review: ClientReview) => void;
   initialCategory?: ProductCategory;
   setActiveTab?: (tab: NavTab) => void;
+  onNavigate?: (tab: NavTab) => void;
 }
 
 export const StoreSection: React.FC<StoreSectionProps> = ({
@@ -60,7 +61,8 @@ export const StoreSection: React.FC<StoreSectionProps> = ({
   openB2BModal,
   onAddReview,
   initialCategory = 'all',
-  setActiveTab
+  setActiveTab,
+  onNavigate
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>(initialCategory);
   const [selectedGrade, setSelectedGrade] = useState<GradeLevel>('All Grades');
@@ -262,7 +264,7 @@ export const StoreSection: React.FC<StoreSectionProps> = ({
 
       {/* Special Mention Section: National ROBOCUP Hackathon 2026-27 (Coming Soon — Be Ready For Updates!) */}
       <RobocupSpecialMentionSection
-        setActiveTab={setActiveTab}
+        setActiveTab={setActiveTab || onNavigate}
         onExploreCategory={(cat) => setSelectedCategory(cat as ProductCategory)}
         openB2BModal={openB2BModal}
       />
@@ -275,7 +277,7 @@ export const StoreSection: React.FC<StoreSectionProps> = ({
         onSelectProduct={onSelectProduct}
         onAddToCart={onAddToCart}
         onBuyNow={onBuyNow}
-        setActiveTab={setActiveTab}
+        setActiveTab={setActiveTab || onNavigate}
         openB2BModal={openB2BModal}
       />
 

@@ -269,3 +269,74 @@
   }
 }
 
+/* ==========================================================================
+   BALKI TECHNOLOGIES — SCOPED ROBOCUP 2027 HOMEPAGE HERO STYLES
+   ========================================================================== */
+
+@keyframes robocupHeroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes robocupFloatAccent {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(3deg);
+  }
+}
+
+.robocup-hero-enter {
+  animation: robocupHeroEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.robocup-float-accent {
+  animation: robocupFloatAccent 6.5s ease-in-out infinite;
+}
+
+.robocup-tilt-stage {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.robocup-card-glow {
+  position: relative;
+}
+
+.robocup-card-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(0, 212, 232, 0.55), rgba(40, 100, 255, 0.3), rgba(32, 214, 178, 0.55));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.4;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.robocup-card-glow:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robocup-hero-enter,
+  .robocup-float-accent,
+  .robocup-tilt-stage {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
