@@ -468,21 +468,12 @@ export const StoreSection: React.FC<StoreSectionProps> = ({
               {/* Price & Actions */}
               <div className="p-3.5 sm:p-4 pt-0 border-t border-slate-100 mt-2 space-y-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-1 pt-2">
-                  <div className="flex items-baseline gap-1.5 flex-wrap">
-                    <span className="text-base sm:text-lg font-extrabold text-slate-900">
-                      ₹{product.price.toLocaleString('en-IN')}
-                    </span>
-                    {product.originalPrice > product.price && (
-                      <span className="text-xs text-slate-400 line-through">
-                        ₹{product.originalPrice.toLocaleString('en-IN')}
-                      </span>
-                    )}
-                  </div>
-                  {product.originalPrice > product.price && (
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 shrink-0">
-                      Save ₹{(product.originalPrice - product.price).toLocaleString('en-IN')}
-                    </span>
-                  )}
+                  <span className="text-base sm:text-lg font-extrabold text-slate-900">
+                    ₹{product.price.toLocaleString('en-IN')}
+                  </span>
+                  <span className="text-[10px] font-semibold text-slate-500">
+                    Incl. 18% GST
+                  </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">

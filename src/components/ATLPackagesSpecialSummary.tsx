@@ -69,18 +69,27 @@ export const ATLPackagesSpecialSummary: React.FC<ATLPackagesSpecialSummaryProps>
 
   const handleAddPackageToCart = (pkg: ATLQuotationPackage) => {
     if (!onAddToCart) return;
+    const pkgLetter = pkg.id.replace('pkg-', '');
+    const canonicalSkuMap: Record<string, string> = {
+      a: 'BALKI-ATL-PKG-A-111',
+      b: 'BALKI-ATL-PKG-B-29',
+      c: 'BALKI-ATL-PKG-C-07',
+      d: 'BALKI-ATL-PKG-D-22',
+      e: 'BALKI-ATL-PKG-E-169',
+    };
+    const grandTotalRounded = Math.round(pkg.grandTotal);
     const pkgProduct: Product = {
-      id: pkg.id,
+      id: `pkg-prod-${pkgLetter}`,
       name: `${pkg.code} – ${pkg.title} (${pkg.lineItemsCount} Items Complete Lab Solution)`,
       category: 'atl-packages',
       gradeLevel: 'All Grades',
-      price: Math.round(pkg.subTotal),
-      originalPrice: Math.round(pkg.grandTotal),
+      price: grandTotalRounded,
+      originalPrice: grandTotalRounded,
       rating: 4.95,
       reviewsCount: 160,
       stock: 25,
       minStockAlert: 2,
-      sku: `BALKI-ATL-${pkg.code.replace(' ', '-')}`,
+      sku: canonicalSkuMap[pkgLetter] || `BALKI-ATL-${pkg.code.replace(' ', '-')}`,
       warehouseLocation: 'Hyderabad Central Logistics Hub',
       image: pkg.id === 'pkg-d' 
         ? '/src/assets/images/printer_prototyping_kit_1792018815179.jpg'
@@ -246,7 +255,7 @@ export const ATLPackagesSpecialSummary: React.FC<ATLPackagesSpecialSummaryProps>
               ) : (
                 <>
                   <ShoppingCart className="w-4 h-4" />
-                  <span>Add {activePackage.code} to Cart (₹{activePackage.subTotal.toLocaleString('en-IN', { maximumFractionDigits: 0 })})</span>
+                  <span>Add {activePackage.code} to Cart (₹{activePackage.grandTotal.toLocaleString('en-IN', { maximumFractionDigits: 0 })})</span>
                 </>
               )}
             </button>

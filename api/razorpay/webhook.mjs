@@ -11,7 +11,7 @@ var ATL_PRODUCTS = [
     name: "Package E \u2013 Complete ATL Equipment Package (Master Turnkey 169-Item Lab Solution)",
     category: "atl-packages",
     gradeLevel: "All Grades",
-    price: 590961,
+    price: 697334,
     originalPrice: 697334,
     rating: 5,
     reviewsCount: 210,
@@ -48,7 +48,7 @@ var ATL_PRODUCTS = [
     name: "Package A \u2013 Electronics & IoT Equipment Package (111 Items)",
     category: "atl-packages",
     gradeLevel: "All Grades",
-    price: 191029,
+    price: 225414,
     originalPrice: 225414,
     rating: 4.95,
     reviewsCount: 178,
@@ -84,7 +84,7 @@ var ATL_PRODUCTS = [
     name: "Package B \u2013 Robotics & Automation Equipment Package (29 Items)",
     category: "atl-packages",
     gradeLevel: "All Grades",
-    price: 100951,
+    price: 119122,
     originalPrice: 119122,
     rating: 4.9,
     reviewsCount: 142,
@@ -120,7 +120,7 @@ var ATL_PRODUCTS = [
     name: "Package C \u2013 AI/ML & Computer Vision Equipment Package (7 Items)",
     category: "atl-packages",
     gradeLevel: "Class 9-10",
-    price: 182005,
+    price: 214766,
     originalPrice: 214766,
     rating: 4.98,
     reviewsCount: 95,
@@ -156,7 +156,7 @@ var ATL_PRODUCTS = [
     name: "Package D \u2013 3D Printing & Rapid Prototyping Equipment Package (22 Items)",
     category: "atl-packages",
     gradeLevel: "All Grades",
-    price: 116976,
+    price: 138031,
     originalPrice: 138031,
     rating: 4.92,
     reviewsCount: 118,
@@ -193,8 +193,8 @@ var ATL_PRODUCTS = [
     name: "Arduino UNO R4 Minima Board (Item 1, Package A)",
     category: "microcontrollers",
     gradeLevel: "Class 6-8",
-    price: 938,
-    originalPrice: 1250,
+    price: 1106,
+    originalPrice: 1106,
     rating: 4.95,
     reviewsCount: 88,
     stock: 120,
@@ -215,8 +215,8 @@ var ATL_PRODUCTS = [
     name: "ATmega328P 5V Nano V3.0 Development Board 16MHz Type-C (Item 2, Package A)",
     category: "microcontrollers",
     gradeLevel: "Class 6-8",
-    price: 438,
-    originalPrice: 650,
+    price: 516,
+    originalPrice: 516,
     rating: 4.9,
     reviewsCount: 64,
     stock: 95,
@@ -237,8 +237,8 @@ var ATL_PRODUCTS = [
     name: "ESP32-WROOM-32 38Pin WiFi+Bluetooth Dual Core Board (Item 3, Package A)",
     category: "microcontrollers",
     gradeLevel: "Class 9-10",
-    price: 514,
-    originalPrice: 750,
+    price: 606,
+    originalPrice: 606,
     rating: 4.94,
     reviewsCount: 112,
     stock: 140,
@@ -259,8 +259,8 @@ var ATL_PRODUCTS = [
     name: "Raspberry Pi 5 Model 8GB RAM Single Board Computer (Item 141, Package C)",
     category: "microcontrollers",
     gradeLevel: "Class 11-12",
-    price: 24999,
-    originalPrice: 28500,
+    price: 29499,
+    originalPrice: 29499,
     rating: 4.98,
     reviewsCount: 76,
     stock: 35,
@@ -281,8 +281,8 @@ var ATL_PRODUCTS = [
     name: "Official Arduino Tiny Machine Learning Kit AKX00028 Starter Bundle (Item 147, Package C)",
     category: "microcontrollers",
     gradeLevel: "Class 9-10",
-    price: 8499,
-    originalPrice: 10500,
+    price: 10029,
+    originalPrice: 10029,
     rating: 4.92,
     reviewsCount: 48,
     stock: 28,
@@ -304,8 +304,8 @@ var ATL_PRODUCTS = [
     name: "HC-SR04 Ultrasonic Range Finder Sensor Module (Item 65, Package A)",
     category: "sensors",
     gradeLevel: "Class 6-8",
-    price: 86,
-    originalPrice: 140,
+    price: 102,
+    originalPrice: 102,
     rating: 4.88,
     reviewsCount: 220,
     stock: 350,
@@ -326,8 +326,8 @@ var ATL_PRODUCTS = [
     name: "Environmental Air Quality & Gas Monitoring Station (DHT + MQ-135 + 16x2 LCD) (Item 107, Package A)",
     category: "sensors",
     gradeLevel: "Class 9-10",
-    price: 1769,
-    originalPrice: 2400,
+    price: 2087,
+    originalPrice: 2087,
     rating: 4.95,
     reviewsCount: 52,
     stock: 45,
@@ -352,8 +352,8 @@ var ATL_PRODUCTS = [
     name: "R307S Optical Fingerprint Reader Biometric Sensor Module (Item 144, Package C)",
     category: "sensors",
     gradeLevel: "Class 9-10",
-    price: 1186,
-    originalPrice: 1650,
+    price: 1400,
+    originalPrice: 1400,
     rating: 4.9,
     reviewsCount: 39,
     stock: 40,
@@ -375,8 +375,8 @@ var ATL_PRODUCTS = [
     name: "4-DOF Smartphone Web-Controlled Robotic Arm STEM Kit (Item 132, Package B)",
     category: "robotics-mechanics",
     gradeLevel: "Class 6-8",
-    price: 4974,
-    originalPrice: 6500,
+    price: 5869,
+    originalPrice: 5869,
     rating: 4.96,
     reviewsCount: 135,
     stock: 55,
@@ -401,8 +401,8 @@ var ATL_PRODUCTS = [
     name: "JK42HS48-1684-01 NEMA17 Stepper Motor with A4988 Driver (Item 127, Package B)",
     category: "robotics-mechanics",
     gradeLevel: "Class 9-10",
-    price: 985,
-    originalPrice: 1400,
+    price: 1162,
+    originalPrice: 1162,
     rating: 4.88,
     reviewsCount: 82,
     stock: 110,
@@ -423,8 +423,8 @@ var ATL_PRODUCTS = [
     name: "Electric Vehicle (EV) Educational Technology Prototyping Kit (Item 137, Package B)",
     category: "robotics-mechanics",
     gradeLevel: "Class 9-10",
-    price: 15e3,
-    originalPrice: 19500,
+    price: 17700,
+    originalPrice: 17700,
     rating: 4.95,
     reviewsCount: 42,
     stock: 25,
@@ -446,8 +446,8 @@ var ATL_PRODUCTS = [
     name: "Creality K1C High-Speed 3D Printer (Item 148, Package D)",
     category: "drone-3d",
     gradeLevel: "All Grades",
-    price: 66249,
-    originalPrice: 75e3,
+    price: 78174,
+    originalPrice: 78174,
     rating: 4.97,
     reviewsCount: 165,
     stock: 22,
@@ -468,8 +468,8 @@ var ATL_PRODUCTS = [
     name: "Meta Quest 3S VR Headset 128GB with Controllers (Item 143, Package C)",
     category: "drone-3d",
     gradeLevel: "Class 9-10",
-    price: 41250,
-    originalPrice: 48e3,
+    price: 48675,
+    originalPrice: 48675,
     rating: 4.96,
     reviewsCount: 58,
     stock: 18,
@@ -490,8 +490,8 @@ var ATL_PRODUCTS = [
     name: "Balki Smart 4WD Autonomous Navigation & Obstacle Avoidance Kit (Item 134, Package B)",
     category: "robotics-mechanics",
     gradeLevel: "Class 9-10",
-    price: 4113,
-    originalPrice: 5500,
+    price: 4853,
+    originalPrice: 4853,
     rating: 4.95,
     reviewsCount: 78,
     stock: 45,
@@ -513,8 +513,8 @@ var ATL_PRODUCTS = [
     name: "Wanptek WPS305H 30V/5A Variable Adjustable DC Power Supply (Item 87, Package A)",
     category: "physics-lab",
     gradeLevel: "All Grades",
-    price: 8936,
-    originalPrice: 11500,
+    price: 10545,
+    originalPrice: 10545,
     rating: 4.94,
     reviewsCount: 62,
     stock: 35,
@@ -535,8 +535,8 @@ var ATL_PRODUCTS = [
     name: "Active Single-Axis Solar Sun Tracking System STEM Kit (Item 85, Package A)",
     category: "physics-lab",
     gradeLevel: "Class 6-8",
-    price: 1031,
-    originalPrice: 1500,
+    price: 1217,
+    originalPrice: 1217,
     rating: 4.94,
     reviewsCount: 71,
     stock: 60,
@@ -565,8 +565,8 @@ var ATL_PRODUCTS = [
     name: "OM LABS Bio-Tech Arduino STEM Kit (Item 111, Package A)",
     category: "biology-anatomy",
     gradeLevel: "Class 9-10",
-    price: 7024,
-    originalPrice: 9200,
+    price: 8288,
+    originalPrice: 8288,
     rating: 4.96,
     reviewsCount: 54,
     stock: 30,
@@ -587,8 +587,8 @@ var ATL_PRODUCTS = [
     name: "Smart Touchless Ultrasonic Dustbin & Sanitation STEM Kit (Item 84, Package A)",
     category: "biology-anatomy",
     gradeLevel: "Class 6-8",
-    price: 5586,
-    originalPrice: 7200,
+    price: 6592,
+    originalPrice: 6592,
     rating: 4.92,
     reviewsCount: 46,
     stock: 35,
@@ -613,8 +613,8 @@ var ATL_PRODUCTS = [
     name: "Smart Plant Irrigation & Agri-Tech Arduino STEM Kit (Item 83, Package A)",
     category: "biology-anatomy",
     gradeLevel: "Class 6-8",
-    price: 2886,
-    originalPrice: 3800,
+    price: 3406,
+    originalPrice: 3406,
     rating: 4.96,
     reviewsCount: 68,
     stock: 50,
@@ -642,7 +642,7 @@ var ATL_PRODUCTS = [
     category: "grade-kits",
     gradeLevel: "Class 3-5",
     price: 3299,
-    originalPrice: 4200,
+    originalPrice: 3299,
     rating: 4.95,
     reviewsCount: 84,
     stock: 45,
@@ -664,7 +664,7 @@ var ATL_PRODUCTS = [
     category: "grade-kits",
     gradeLevel: "Class 3-5",
     price: 2499,
-    originalPrice: 3200,
+    originalPrice: 2499,
     rating: 4.91,
     reviewsCount: 62,
     stock: 40,
@@ -687,7 +687,7 @@ var ATL_PRODUCTS = [
     category: "chemistry-lab",
     gradeLevel: "Class 9-10",
     price: 11499,
-    originalPrice: 14500,
+    originalPrice: 11499,
     rating: 4.93,
     reviewsCount: 37,
     stock: 20,
@@ -710,7 +710,7 @@ var ATL_PRODUCTS = [
     category: "microscopes-optics",
     gradeLevel: "Class 11-12",
     price: 18999,
-    originalPrice: 23500,
+    originalPrice: 18999,
     rating: 4.97,
     reviewsCount: 51,
     stock: 18,
@@ -733,7 +733,7 @@ var ATL_PRODUCTS = [
     category: "mathematics-lab",
     gradeLevel: "Class 6-8",
     price: 4899,
-    originalPrice: 6200,
+    originalPrice: 4899,
     rating: 4.9,
     reviewsCount: 43,
     stock: 35,
@@ -755,8 +755,8 @@ var ATL_PRODUCTS = [
     name: "Starter Sensor & Resistor Module (\u20B9999 Small Order Calibration)",
     category: "sensors",
     gradeLevel: "Class 6-8",
-    price: 719.49,
-    originalPrice: 1200,
+    price: 849,
+    originalPrice: 849,
     rating: 5,
     reviewsCount: 12,
     stock: 50,
@@ -777,8 +777,8 @@ var ATL_PRODUCTS = [
     name: "Advanced Robotic Actuator & Servo Hub (\u20B94,999 Small Order Maximum)",
     category: "robotics-mechanics",
     gradeLevel: "Class 9-10",
-    price: 4236.44,
-    originalPrice: 5800,
+    price: 4999,
+    originalPrice: 4999,
     rating: 5,
     reviewsCount: 15,
     stock: 40,
@@ -799,8 +799,8 @@ var ATL_PRODUCTS = [
     name: "Modular Microcontroller Laboratory Bench (\u20B95,000 Exact Threshold)",
     category: "microcontrollers",
     gradeLevel: "Class 11-12",
-    price: 4237.29,
-    originalPrice: 6e3,
+    price: 5e3,
+    originalPrice: 5e3,
     rating: 5,
     reviewsCount: 18,
     stock: 35,
@@ -821,8 +821,8 @@ var ATL_PRODUCTS = [
     name: "Autonomous Robotics Navigation & Lidar Station (\u20B95,500 High-Value Order)",
     category: "robotics-mechanics",
     gradeLevel: "Class 11-12",
-    price: 4661.02,
-    originalPrice: 6500,
+    price: 5500,
+    originalPrice: 5500,
     rating: 5,
     reviewsCount: 22,
     stock: 30,
@@ -3984,7 +3984,7 @@ function calculateTrustedOrderAmount(rawItems, couponCode) {
     return { success: false, code: "TOO_MANY_ITEMS", error: "Maximum 100 line items per checkout." };
   }
   const threshold = getApprovalThresholdInr();
-  let subtotal = 0;
+  let grossSubtotal = 0;
   const itemBreakdown = [];
   for (const it of rawItems) {
     if (!it || typeof it !== "object") {
@@ -4017,7 +4017,7 @@ function calculateTrustedOrderAmount(rawItems, couponCode) {
       };
     }
     const lineTotal = prod.price * rawQty;
-    subtotal += lineTotal;
+    grossSubtotal += lineTotal;
     itemBreakdown.push({
       productId: prod.id,
       sku: prod.sku,
@@ -4031,19 +4031,20 @@ function calculateTrustedOrderAmount(rawItems, couponCode) {
   let discount = 0;
   const cleanCoupon = typeof couponCode === "string" ? couponCode.trim().toUpperCase() : "";
   if (cleanCoupon === "ATL2026") {
-    discount = Math.min(subtotal, 500);
+    discount = Math.min(grossSubtotal, 500);
   } else if (cleanCoupon === "NEP20") {
-    discount = Math.min(subtotal, Math.round(subtotal * 0.2));
+    discount = Math.min(grossSubtotal, Math.round(grossSubtotal * 0.2));
   } else if (cleanCoupon === "BALKI10") {
-    discount = Math.min(subtotal, Math.round(subtotal * 0.1));
+    discount = Math.min(grossSubtotal, Math.round(grossSubtotal * 0.1));
   } else if (cleanCoupon === "FREESHIP") {
     discount = 150;
   }
-  const taxAmount = Number((subtotal * 0.18).toFixed(2));
-  const baseShipping = subtotal > 1500 || subtotal === 0 ? 0 : 150;
+  const subtotal = Number((grossSubtotal / 1.18).toFixed(2));
+  const taxAmount = Number((grossSubtotal - subtotal).toFixed(2));
+  const baseShipping = grossSubtotal > 1500 || grossSubtotal === 0 ? 0 : 150;
   const shippingCharges = cleanCoupon === "FREESHIP" ? 0 : baseShipping;
   const finalAmount = Number(
-    Math.max(0, subtotal + taxAmount + shippingCharges - (cleanCoupon === "FREESHIP" ? 0 : discount)).toFixed(2)
+    Math.max(0, grossSubtotal + shippingCharges - (cleanCoupon === "FREESHIP" ? 0 : discount)).toFixed(2)
   );
   const requiresApproval = finalAmount >= threshold;
   const orderCategory = requiresApproval ? "LARGE_ORDER" : "SMALL_ORDER";
@@ -4609,7 +4610,6 @@ function createApiApp() {
     res.json({ success: true, course, likedCourseIds: userProgress.likedCourseIds });
   });
   app.get("/api/cart", (_req, res) => {
-    let subtotal = 0;
     const stockWarnings = [];
     serverCart.items = serverCart.items.map((it) => {
       const prod = products.find((p) => p.id === it.product.id || p.sku === it.product.sku);
@@ -4624,23 +4624,25 @@ function createApiApp() {
       }
       return it;
     });
+    let grossSubtotal = 0;
     for (const it of serverCart.items) {
-      subtotal += it.product.price * it.quantity;
+      grossSubtotal += it.product.price * it.quantity;
     }
     let discount = 0;
     if (serverCart.appliedCoupon === "ATL2026") {
-      discount = Math.min(subtotal, 500);
+      discount = Math.min(grossSubtotal, 500);
     } else if (serverCart.appliedCoupon === "NEP20") {
-      discount = Math.min(subtotal, Math.round(subtotal * 0.2));
+      discount = Math.min(grossSubtotal, Math.round(grossSubtotal * 0.2));
     } else if (serverCart.appliedCoupon === "BALKI10") {
-      discount = Math.min(subtotal, Math.round(subtotal * 0.1));
+      discount = Math.min(grossSubtotal, Math.round(grossSubtotal * 0.1));
     } else if (serverCart.appliedCoupon === "FREESHIP") {
       discount = 150;
     }
-    const gstAmount = Number((subtotal * 0.18).toFixed(2));
-    const baseShipping = subtotal > 1500 || subtotal === 0 ? 0 : 150;
+    const subtotal = Number((grossSubtotal / 1.18).toFixed(2));
+    const gstAmount = Number((grossSubtotal - subtotal).toFixed(2));
+    const baseShipping = grossSubtotal > 1500 || grossSubtotal === 0 ? 0 : 150;
     const shippingFee = serverCart.appliedCoupon === "FREESHIP" ? 0 : baseShipping;
-    const total = Number(Math.max(0, subtotal + gstAmount + shippingFee - (serverCart.appliedCoupon === "FREESHIP" ? 0 : discount)).toFixed(2));
+    const total = Number(Math.max(0, grossSubtotal + shippingFee - (serverCart.appliedCoupon === "FREESHIP" ? 0 : discount)).toFixed(2));
     const payload = {
       items: serverCart.items,
       subtotal,
@@ -6847,6 +6849,13 @@ function createApiApp() {
       return sendJsonError(res, 401, "Authentication required for test order creation.", "UNAUTHORIZED");
     }
     const { customerName, customerEmail, items } = req.body || {};
+    const fallbackProd = products.find((p) => p.id === "mat-prod-1") || products[0] || { id: "mat-prod-1", name: "Test Product", price: 1106, category: "Robotics", stock: 10, images: [""] };
+    const testItems = items && Array.isArray(items) ? items : [{ product: fallbackProd, quantity: 1 }];
+    const testGross = testItems.reduce((sum, it) => sum + (it?.product?.price ?? 1106) * (it?.quantity ?? 1), 0);
+    const testSubtotal = Number((testGross / 1.18).toFixed(2));
+    const testTaxAmount = Number((testGross - testSubtotal).toFixed(2));
+    const testShipping = testGross > 1500 || testGross === 0 ? 0 : 150;
+    const testFinalAmount = Number((testGross + testShipping).toFixed(2));
     const orderId = `TEST-ORD-2026-${Math.floor(1e3 + Math.random() * 9e3)}`;
     const testOrder = {
       id: orderId,
@@ -6859,15 +6868,17 @@ function createApiApp() {
       schoolName: "Test School / Institution",
       deliveryAddress: { street: "Test Lab Street", city: "Hyderabad", state: "Telangana", pinCode: "500032" },
       shippingAddress: { street: "Test Lab Street", city: "Hyderabad", state: "Telangana", pinCode: "500032" },
-      products: items && Array.isArray(items) ? items : [{ product: products[0] || { id: "mat-prod-1", name: "Test Product", price: 1e3, category: "Robotics", stock: 10, images: [""] }, quantity: 1 }],
-      items: items && Array.isArray(items) ? items : [{ product: products[0] || { id: "mat-prod-1", name: "Test Product", price: 1e3, category: "Robotics", stock: 10, images: [""] }, quantity: 1 }],
-      subtotal: 1e3,
-      taxAmount: 180,
-      shippingCharges: 0,
+      products: testItems,
+      items: testItems,
+      subtotal: testSubtotal,
+      taxAmount: testTaxAmount,
+      gstAmount: testTaxAmount,
+      shippingCharges: testShipping,
+      shippingFee: testShipping,
       discount: 0,
-      finalAmount: 1180,
-      serverVerifiedTotal: 1180,
-      totalAmount: 1180,
+      finalAmount: testFinalAmount,
+      serverVerifiedTotal: testFinalAmount,
+      totalAmount: testFinalAmount,
       currency: "INR",
       paymentMethod: "Test Mode",
       paymentStatus: "Test Pending",

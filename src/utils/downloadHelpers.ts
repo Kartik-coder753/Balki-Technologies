@@ -150,7 +150,7 @@ ATL AIM Certified:   ${product.atlCertified ? 'YES (NITI Aayog Compliant)' : 'St
 NEP 2020 Aligned:    ${product.nepAligned ? 'YES' : 'Standard'}
 Warranty Period:     ${product.warrantyMonths} Months Doorstep Replacement
 Warehouse Hub:       ${product.warehouseLocation}
-MSRP (Inclusive GST): ₹${product.price.toLocaleString('en-IN')} (Original: ₹${product.originalPrice.toLocaleString('en-IN')})
+Price (Inclusive of 18% GST): ₹${product.price.toLocaleString('en-IN')}
 --------------------------------------------------------------------------------
 
 1. PRODUCT OVERVIEW
@@ -341,8 +341,8 @@ export function downloadTaxInvoice(order: Order) {
         <th>Description of Goods / STEM Kits</th>
         <th>SKU</th>
         <th style="text-align: center;">Qty</th>
-        <th style="text-align: right;">Rate (INR)</th>
-        <th style="text-align: right;">Amount (INR)</th>
+        <th style="text-align: right;">Rate (Incl. GST)</th>
+        <th style="text-align: right;">Amount (Incl. GST)</th>
       </tr>
     </thead>
     <tbody>
@@ -667,11 +667,11 @@ export function downloadOrderRequestSummary(request: any) {
 
   <div class="totals">
     <div class="totals-row">
-      <span>Subtotal (Excl. Tax):</span>
+      <span>Taxable Value (Excl. GST):</span>
       <span>₹${(request.subtotal || 0).toLocaleString('en-IN')}</span>
     </div>
     <div class="totals-row">
-      <span>18% GST (Indian Standard):</span>
+      <span>Included 18% GST (Indian Standard):</span>
       <span>₹${(request.taxAmount || 0).toLocaleString('en-IN')}</span>
     </div>
     <div class="totals-row">

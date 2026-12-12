@@ -642,7 +642,7 @@ function calculateTrustedOrderAmount(
   }
 
   const threshold = getApprovalThresholdInr();
-  let subtotal = 0;
+  let grossSubtotal = 0;
   const itemBreakdown = [];
 
   for (const it of rawItems) {
@@ -679,7 +679,7 @@ function calculateTrustedOrderAmount(
     }
 
     const lineTotal = prod.price * rawQty;
-    subtotal += lineTotal;
+    grossSubtotal += lineTotal;
     itemBreakdown.push({
       productId: prod.id,
       sku: prod.sku,
@@ -694,20 +694,22 @@ function calculateTrustedOrderAmount(
   let discount = 0;
   const cleanCoupon = typeof couponCode === 'string' ? couponCode.trim().toUpperCase() : '';
   if (cleanCoupon === 'ATL2026') {
-    discount = Math.min(subtotal, 500);
+    discount = Math.min(grossSubtotal, 500);
   } else if (cleanCoupon === 'NEP20') {
-    discount = Math.min(subtotal, Math.round(subtotal * 0.20));
+    discount = Math.min(grossSubtotal, Math.round(grossSubtotal * 0.20));
   } else if (cleanCoupon === 'BALKI10') {
-    discount = Math.min(subtotal, Math.round(subtotal * 0.10));
+    discount = Math.min(grossSubtotal, Math.round(grossSubtotal * 0.10));
   } else if (cleanCoupon === 'FREESHIP') {
     discount = 150;
   }
 
-  const taxAmount = Number((subtotal * 0.18).toFixed(2));
-  const baseShipping = subtotal > 1500 || subtotal === 0 ? 0 : 150;
+  // Product and package prices already include 18% GST; extract taxable value & GST without double-charging
+  const subtotal = Number((grossSubtotal / 1.18).toFixed(2));
+  const taxAmount = Number((grossSubtotal - subtotal).toFixed(2));
+  const baseShipping = grossSubtotal > 1500 || grossSubtotal === 0 ? 0 : 150;
   const shippingCharges = cleanCoupon === 'FREESHIP' ? 0 : baseShipping;
   const finalAmount = Number(
-    Math.max(0, subtotal + taxAmount + shippingCharges - (cleanCoupon === 'FREESHIP' ? 0 : discount)).toFixed(2)
+    Math.max(0, grossSubtotal + shippingCharges - (cleanCoupon === 'FREESHIP' ? 0 : discount)).toFixed(2)
   );
 
   const requiresApproval = finalAmount >= threshold;
@@ -1391,7 +1393,6 @@ export function createApiApp(): express.Express {
   // 1. PERSISTENT CART API
   // ==========================================
   app.get('/api/cart', (_req, res) => {
-    let subtotal = 0;
     const stockWarnings: string[] = [];
 
     serverCart.items = serverCart.items.map(it => {
@@ -1408,25 +1409,27 @@ export function createApiApp(): express.Express {
       return it;
     });
 
+    let grossSubtotal = 0;
     for (const it of serverCart.items) {
-      subtotal += it.product.price * it.quantity;
+      grossSubtotal += it.product.price * it.quantity;
     }
 
     let discount = 0;
     if (serverCart.appliedCoupon === 'ATL2026') {
-      discount = Math.min(subtotal, 500);
+      discount = Math.min(grossSubtotal, 500);
     } else if (serverCart.appliedCoupon === 'NEP20') {
-      discount = Math.min(subtotal, Math.round(subtotal * 0.20));
+      discount = Math.min(grossSubtotal, Math.round(grossSubtotal * 0.20));
     } else if (serverCart.appliedCoupon === 'BALKI10') {
-      discount = Math.min(subtotal, Math.round(subtotal * 0.10));
+      discount = Math.min(grossSubtotal, Math.round(grossSubtotal * 0.10));
     } else if (serverCart.appliedCoupon === 'FREESHIP') {
       discount = 150;
     }
 
-    const gstAmount = Number((subtotal * 0.18).toFixed(2));
-    const baseShipping = subtotal > 1500 || subtotal === 0 ? 0 : 150;
+    const subtotal = Number((grossSubtotal / 1.18).toFixed(2));
+    const gstAmount = Number((grossSubtotal - subtotal).toFixed(2));
+    const baseShipping = grossSubtotal > 1500 || grossSubtotal === 0 ? 0 : 150;
     const shippingFee = serverCart.appliedCoupon === 'FREESHIP' ? 0 : baseShipping;
-    const total = Number(Math.max(0, subtotal + gstAmount + shippingFee - (serverCart.appliedCoupon === 'FREESHIP' ? 0 : discount)).toFixed(2));
+    const total = Number(Math.max(0, grossSubtotal + shippingFee - (serverCart.appliedCoupon === 'FREESHIP' ? 0 : discount)).toFixed(2));
 
     const payload: ServerCart = {
       items: serverCart.items,
@@ -3983,6 +3986,13 @@ export function createApiApp(): express.Express {
     }
 
     const { customerName, customerEmail, items } = req.body || {};
+    const fallbackProd = products.find(p => p.id === 'mat-prod-1') || products[0] || { id: 'mat-prod-1', name: 'Test Product', price: 1106, category: 'Robotics', stock: 10, images: [''] };
+    const testItems = items && Array.isArray(items) ? items : [{ product: fallbackProd, quantity: 1 }];
+    const testGross = testItems.reduce((sum: number, it: any) => sum + ((it?.product?.price ?? 1106) * (it?.quantity ?? 1)), 0);
+    const testSubtotal = Number((testGross / 1.18).toFixed(2));
+    const testTaxAmount = Number((testGross - testSubtotal).toFixed(2));
+    const testShipping = testGross > 1500 || testGross === 0 ? 0 : 150;
+    const testFinalAmount = Number((testGross + testShipping).toFixed(2));
     const orderId = `TEST-ORD-2026-${Math.floor(1000 + Math.random() * 9000)}`;
     const testOrder: any = {
       id: orderId,
@@ -3995,15 +4005,17 @@ export function createApiApp(): express.Express {
       schoolName: 'Test School / Institution',
       deliveryAddress: { street: 'Test Lab Street', city: 'Hyderabad', state: 'Telangana', pinCode: '500032' },
       shippingAddress: { street: 'Test Lab Street', city: 'Hyderabad', state: 'Telangana', pinCode: '500032' },
-      products: items && Array.isArray(items) ? items : [{ product: products[0] || { id: 'mat-prod-1', name: 'Test Product', price: 1000, category: 'Robotics', stock: 10, images: [''] }, quantity: 1 }],
-      items: items && Array.isArray(items) ? items : [{ product: products[0] || { id: 'mat-prod-1', name: 'Test Product', price: 1000, category: 'Robotics', stock: 10, images: [''] }, quantity: 1 }],
-      subtotal: 1000,
-      taxAmount: 180,
-      shippingCharges: 0,
+      products: testItems,
+      items: testItems,
+      subtotal: testSubtotal,
+      taxAmount: testTaxAmount,
+      gstAmount: testTaxAmount,
+      shippingCharges: testShipping,
+      shippingFee: testShipping,
       discount: 0,
-      finalAmount: 1180,
-      serverVerifiedTotal: 1180,
-      totalAmount: 1180,
+      finalAmount: testFinalAmount,
+      serverVerifiedTotal: testFinalAmount,
+      totalAmount: testFinalAmount,
       currency: 'INR',
       paymentMethod: 'Test Mode',
       paymentStatus: 'Test Pending',

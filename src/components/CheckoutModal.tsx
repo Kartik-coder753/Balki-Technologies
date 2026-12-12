@@ -201,15 +201,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   if (!isOpen) return null;
 
   // Fallbacks if server is still answering initial request
-  const fallbackSubtotal = cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-  const fallbackTax = Number((fallbackSubtotal * 0.18).toFixed(2));
-  const fallbackShipping = fallbackSubtotal > 1500 || fallbackSubtotal === 0 ? 0 : 150;
-  const fallbackTotal = Math.max(0, fallbackSubtotal + fallbackTax + fallbackShipping - couponDiscount);
+  const fallbackGross = cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const fallbackSubtotal = Number((fallbackGross / 1.18).toFixed(2));
+  const fallbackTax = Number((fallbackGross - fallbackSubtotal).toFixed(2));
+  const fallbackBaseShipping = fallbackGross > 1500 || fallbackGross === 0 ? 0 : 150;
+  const fallbackShipping = appliedCoupon === 'FREESHIP' ? 0 : fallbackBaseShipping;
+  const fallbackEffectiveDiscount = appliedCoupon === 'FREESHIP' ? 0 : couponDiscount;
+  const fallbackTotal = Number(Math.max(0, fallbackGross + fallbackShipping - fallbackEffectiveDiscount).toFixed(2));
 
   const displaySubtotal = serverCalc ? serverCalc.subtotal : fallbackSubtotal;
   const displayTax = serverCalc ? serverCalc.taxAmount : fallbackTax;
   const displayShipping = serverCalc ? serverCalc.shippingCharges : fallbackShipping;
-  const displayDiscount = serverCalc ? serverCalc.discount : couponDiscount;
+  const displayDiscount = serverCalc ? (appliedCoupon === 'FREESHIP' ? 0 : serverCalc.discount) : fallbackEffectiveDiscount;
   const displayTotal = serverCalc ? serverCalc.finalAmount : fallbackTotal;
   const approvalThreshold = serverCalc?.threshold ?? 5000;
   
@@ -995,13 +998,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
                 <div className="space-y-1.5 text-slate-600 text-xs">
                   <div className="flex justify-between">
-                    <span>Taxable Subtotal (Trusted Server Prices):</span>
+                    <span>Taxable Value (Excl. GST):</span>
                     <span className="font-semibold text-slate-900 font-mono">
                       ₹{displaySubtotal.toLocaleString('en-IN')}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span>18% GST (Indian Standard IGST):</span>
+                    <span>Included 18% GST (Indian Standard IGST):</span>
                     <span className="font-semibold text-slate-900 font-mono">
                       ₹{displayTax.toLocaleString('en-IN')}
                     </span>

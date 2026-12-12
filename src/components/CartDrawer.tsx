@@ -41,10 +41,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
   if (!isOpen) return null;
 
-  const subtotal = cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-  const gstAmount = Number((subtotal * 0.18).toFixed(2));
-  const shippingFee = subtotal > 1500 || subtotal === 0 ? 0 : 150;
-  const finalTotal = Math.max(0, subtotal + gstAmount + shippingFee - couponDiscount);
+  const grossSubtotal = cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const subtotal = Number((grossSubtotal / 1.18).toFixed(2));
+  const gstAmount = Number((grossSubtotal - subtotal).toFixed(2));
+  const baseShipping = grossSubtotal > 1500 || grossSubtotal === 0 ? 0 : 150;
+  const shippingFee = appliedCoupon === 'FREESHIP' ? 0 : baseShipping;
+  const effectiveDiscount = appliedCoupon === 'FREESHIP' ? 0 : couponDiscount;
+  const finalTotal = Number(Math.max(0, grossSubtotal + shippingFee - effectiveDiscount).toFixed(2));
 
   const handleApplyCoupon = (e: React.FormEvent) => {
     e.preventDefault();
@@ -194,12 +197,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             {/* Calculations Breakdown */}
             <div className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-200">
               <div className="flex justify-between">
-                <span>Subtotal</span>
+                <span>Taxable Value (Excl. GST)</span>
                 <span className="font-semibold text-slate-900">₹{subtotal.toLocaleString('en-IN')}</span>
               </div>
               <div className="flex justify-between">
                 <span className="flex items-center gap-1">
-                  18% GST (Indian Standard)
+                  Included 18% GST (IGST)
                 </span>
                 <span className="font-semibold text-slate-900">₹{gstAmount.toLocaleString('en-IN')}</span>
               </div>
@@ -212,10 +215,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   {shippingFee === 0 ? <span className="text-emerald-600 font-bold">FREE (Orders &gt; ₹1,500)</span> : `₹${shippingFee}`}
                 </span>
               </div>
-              {couponDiscount > 0 && (
+              {effectiveDiscount > 0 && (
                 <div className="flex justify-between text-emerald-600 font-semibold">
                   <span>Coupon Discount ({appliedCoupon})</span>
-                  <span>-₹{couponDiscount.toLocaleString('en-IN')}</span>
+                  <span>-₹{effectiveDiscount.toLocaleString('en-IN')}</span>
                 </div>
               )}
               <div className="flex justify-between text-sm font-bold text-slate-900 pt-2 border-t border-slate-200">

@@ -341,15 +341,9 @@ export const FeaturedProductSpotlight: React.FC<FeaturedProductSpotlightProps> =
                     <span className="text-2xl sm:text-3xl font-black text-slate-950">
                       ₹{flagshipProduct.price.toLocaleString('en-IN')}
                     </span>
-                    <span className="text-xs sm:text-sm text-slate-400 line-through">
-                      ₹{flagshipProduct.originalPrice.toLocaleString('en-IN')}
-                    </span>
-                    <span className="text-[10px] sm:text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                      Save ₹{(flagshipProduct.originalPrice - flagshipProduct.price).toLocaleString('en-IN')} (23% Off)
-                    </span>
                   </div>
                   <span className="text-[10px] sm:text-[11px] text-slate-500 block mt-1">
-                    Inclusive of 18% GST (₹{(flagshipProduct.price * 0.18 / 1.18).toFixed(0)} ITC claimable) • Free Insured Pan-India Transit
+                    Inclusive of 18% GST (₹{Math.round(flagshipProduct.price * 0.18 / 1.18).toLocaleString('en-IN')} ITC claimable) • Free Insured Pan-India Transit
                   </span>
                 </div>
 

@@ -155,12 +155,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   <span className="text-2xl font-extrabold text-slate-900">
                     ₹{product.price.toLocaleString('en-IN')}
                   </span>
-                  <span className="text-sm text-slate-400 line-through">
-                    ₹{product.originalPrice.toLocaleString('en-IN')}
-                  </span>
-                  <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-                    Save ₹{(product.originalPrice - product.price).toLocaleString('en-IN')}
-                  </span>
                 </div>
                 <p className="text-[11px] text-slate-500 mt-1">
                   Inclusive of 18% GST • GST Invoice provided for school input tax credit

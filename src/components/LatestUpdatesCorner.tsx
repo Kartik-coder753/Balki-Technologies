@@ -494,18 +494,19 @@ export const LatestUpdatesCorner: React.FC<LatestUpdatesCornerProps> = ({
                     </button>
                   </div>
 
-                  {featuredLaunch.productId && onAddToCart && (
-                    <button
-                      onClick={() => {
-                        const p = products.find(prod => prod.id === featuredLaunch.productId);
-                        if (p) onAddToCart(p, 1);
-                      }}
-                      className="w-full py-1.5 text-center text-[11px] text-slate-400 hover:text-amber-300 transition-colors flex items-center justify-center gap-1 cursor-pointer"
-                    >
-                      <ShoppingCart className="w-3 h-3" />
-                      <span>Direct Add to Lab Cart (₹12,499)</span>
-                    </button>
-                  )}
+                  {featuredLaunch.productId && onAddToCart && (() => {
+                    const p = products.find(prod => prod.id === featuredLaunch.productId);
+                    if (!p) return null;
+                    return (
+                      <button
+                        onClick={() => onAddToCart(p, 1)}
+                        className="w-full py-1.5 text-center text-[11px] text-slate-400 hover:text-amber-300 transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                      >
+                        <ShoppingCart className="w-3 h-3" />
+                        <span>Direct Add to Lab Cart (₹{p.price.toLocaleString('en-IN')})</span>
+                      </button>
+                    );
+                  })()}
                 </div>
 
               </div>
