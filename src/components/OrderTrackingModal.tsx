@@ -25,6 +25,7 @@ import {
 import { Order, OrderStatus, TrackingCheckpoint } from '../types';
 import { downloadTaxInvoice } from '../utils/downloadHelpers';
 import { safeFetchJson, extractErrorMessage } from '../utils/apiClient';
+import { formatInr, getProductKindLabel } from '../utils/formatCurrency';
 
 interface OrderTrackingModalProps {
   isOpen: boolean;
@@ -488,30 +489,44 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
               {/* Items in Consignment */}
               <div className="border border-slate-200 rounded-2xl p-4 bg-slate-50/60 space-y-3">
                 <div className="flex justify-between items-center text-xs font-bold text-slate-900 border-b border-slate-200 pb-2">
-                  <span>Packages / STEM Materials Included ({currentOrder.items.length})</span>
-                  <span>Invoice Total: ₹{currentOrder.totalAmount.toLocaleString('en-IN')}</span>
+                  <span>Packages / Individual Items Included ({currentOrder.items.length})</span>
+                  <span>Invoice Total: {formatInr(currentOrder.totalAmount)}</span>
                 </div>
                 <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
-                  {currentOrder.items.map((it, idx) => (
-                    <div key={idx} className="flex items-center justify-between text-xs bg-white p-2.5 rounded-xl border border-slate-200/80">
-                      <div className="flex items-center gap-2.5">
-                        <img
-                          src={it.product.image}
-                          alt={it.product.name}
-                          className="w-9 h-9 object-cover rounded-lg border border-slate-200"
-                          onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                        />
-                        <div>
-                          <p className="font-semibold text-slate-800 line-clamp-1">{it.product.name}</p>
-                          <p className="text-[10px] text-slate-400 font-mono">SKU: {it.product.sku}</p>
+                  {currentOrder.items.map((it, idx) => {
+                    const kindLabel = getProductKindLabel(it.product.itemKind, it.product.category);
+                    return (
+                      <div key={idx} className="flex items-center justify-between text-xs bg-white p-2.5 rounded-xl border border-slate-200/80">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <img
+                            src={it.product.image}
+                            alt={it.product.name}
+                            className="w-9 h-9 object-cover rounded-lg border border-slate-200 shrink-0"
+                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                          />
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span
+                                className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0 ${
+                                  kindLabel === 'Complete Package'
+                                    ? 'bg-indigo-100 text-indigo-800 border border-indigo-200'
+                                    : 'bg-cyan-100 text-cyan-800 border border-cyan-200'
+                                }`}
+                              >
+                                {kindLabel}
+                              </span>
+                              <p className="font-semibold text-slate-800 line-clamp-1">{it.product.name}</p>
+                            </div>
+                            <p className="text-[10px] text-slate-400 font-mono mt-0.5">SKU: {it.product.sku}</p>
+                          </div>
+                        </div>
+                        <div className="text-right shrink-0 ml-2">
+                          <span className="font-bold text-slate-900">Qty: {it.quantity}</span>
+                          <p className="text-[10px] text-slate-500">{formatInr(it.product.price * it.quantity)}</p>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <span className="font-bold text-slate-900">Qty: {it.quantity}</span>
-                        <p className="text-[10px] text-slate-500">₹{(it.product.price * it.quantity).toLocaleString('en-IN')}</p>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 

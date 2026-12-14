@@ -29,6 +29,7 @@ import {
 import { Order, OrderRequest, PaymentTransaction, OrderStatus } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { safeFetchJson } from '../utils/apiClient';
+import { formatInr, getProductKindLabel } from '../utils/formatCurrency';
 
 interface AdminAuditLogEntry {
   logId: string;
@@ -716,12 +717,26 @@ export const AdminOrderManager: React.FC = () => {
                           Requested Hardware ({req.requestedProducts?.length} line items):
                         </div>
                         <ul className="text-xs text-slate-400 space-y-1">
-                          {req.requestedProducts?.map((p, idx) => (
-                            <li key={idx} className="flex justify-between">
-                              <span>{p.quantity}x {p.productName}</span>
-                              <span className="font-mono">₹{(p.estimatedUnitPrice * p.quantity).toLocaleString('en-IN')}</span>
-                            </li>
-                          ))}
+                          {req.requestedProducts?.map((p, idx) => {
+                            const kindLabel = getProductKindLabel(p.itemKind);
+                            return (
+                              <li key={idx} className="flex justify-between items-center gap-2">
+                                <span className="flex items-center gap-1.5 flex-wrap">
+                                  <span
+                                    className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider ${
+                                      kindLabel === 'Complete Package'
+                                        ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
+                                        : 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
+                                    }`}
+                                  >
+                                    {kindLabel}
+                                  </span>
+                                  <span>{p.quantity}x {p.productName}</span>
+                                </span>
+                                <span className="font-mono shrink-0">{formatInr(p.estimatedUnitPrice * p.quantity)}</span>
+                              </li>
+                            );
+                          })}
                         </ul>
                       </div>
                     </div>
@@ -730,7 +745,7 @@ export const AdminOrderManager: React.FC = () => {
                       <div>
                         <div className="text-[11px] text-slate-400">Requested Subtotal:</div>
                         <div className="text-sm font-bold text-white font-mono">
-                          ₹{(req.requestedAmount || 0).toLocaleString('en-IN')}
+                          {formatInr(req.requestedAmount || 0)}
                         </div>
                       </div>
 
@@ -1026,24 +1041,38 @@ export const AdminOrderManager: React.FC = () => {
             <div className="mt-4">
               <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Line Items</h4>
               <div className="divide-y divide-slate-800 border border-slate-800 rounded-xl overflow-hidden">
-                {selectedOrder.items?.map((it, idx) => (
-                  <div key={idx} className="p-3 flex items-center justify-between text-xs bg-slate-800/20">
-                    <div>
-                      <div className="font-semibold text-white">{it.product?.name}</div>
-                      <div className="text-slate-500 font-mono">SKU: {it.product?.sku} • Qty: {it.quantity}</div>
+                {selectedOrder.items?.map((it, idx) => {
+                  const kindLabel = getProductKindLabel(it.product?.itemKind, it.product?.category);
+                  return (
+                    <div key={idx} className="p-3 flex items-center justify-between text-xs bg-slate-800/20">
+                      <div>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span
+                            className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider ${
+                              kindLabel === 'Complete Package'
+                                ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
+                                : 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
+                            }`}
+                          >
+                            {kindLabel}
+                          </span>
+                          <span className="font-semibold text-white">{it.product?.name}</span>
+                        </div>
+                        <div className="text-slate-500 font-mono mt-0.5">SKU: {it.product?.sku} • Qty: {it.quantity}</div>
+                      </div>
+                      <div className="font-bold text-white font-mono">
+                        {formatInr((it.product?.price || 0) * it.quantity)}
+                      </div>
                     </div>
-                    <div className="font-bold text-white font-mono">
-                      ₹{(it.product?.price * it.quantity).toLocaleString('en-IN')}
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
             <div className="mt-4 p-3 rounded-xl bg-slate-800/50 flex justify-between items-center text-xs">
               <span className="text-slate-400">Total Paid / Approved Amount:</span>
               <span className="text-base font-bold text-cyan-400 font-mono">
-                ₹{(selectedOrder.finalAmount || selectedOrder.totalAmount).toLocaleString('en-IN')}
+                {formatInr(selectedOrder.finalAmount || selectedOrder.totalAmount)}
               </span>
             </div>
 

@@ -11,6 +11,7 @@ import {
   Truck
 } from 'lucide-react';
 import { CartItem } from '../types';
+import { formatInr, getProductKindLabel } from '../utils/formatCurrency';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -121,9 +122,20 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    <p className="text-[11px] text-slate-500 font-mono mt-0.5">
-                      SKU: {item.product.sku}
-                    </p>
+                    <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                      <span
+                        className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                          getProductKindLabel(item.product.itemKind, item.product.category) === 'Complete Package'
+                            ? 'bg-indigo-100 text-indigo-800 border border-indigo-200'
+                            : 'bg-cyan-100 text-cyan-800 border border-cyan-200'
+                        }`}
+                      >
+                        {getProductKindLabel(item.product.itemKind, item.product.category)}
+                      </span>
+                      <p className="text-[11px] text-slate-500 font-mono">
+                        SKU: {item.product.sku}
+                      </p>
+                    </div>
                   </div>
 
                   <div className="flex items-center justify-between pt-2">
@@ -148,7 +160,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-bold text-slate-900">
-                        ₹{(item.product.price * item.quantity).toLocaleString('en-IN')}
+                        {formatInr(item.product.price * item.quantity)}
                       </span>
                     </div>
                   </div>
@@ -198,13 +210,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <div className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-200">
               <div className="flex justify-between">
                 <span>Taxable Value (Excl. GST)</span>
-                <span className="font-semibold text-slate-900">₹{subtotal.toLocaleString('en-IN')}</span>
+                <span className="font-semibold text-slate-900">{formatInr(subtotal)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="flex items-center gap-1">
                   Included 18% GST (IGST)
                 </span>
-                <span className="font-semibold text-slate-900">₹{gstAmount.toLocaleString('en-IN')}</span>
+                <span className="font-semibold text-slate-900">{formatInr(gstAmount)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="flex items-center gap-1">
@@ -212,18 +224,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   Insured School Shipping
                 </span>
                 <span className="font-semibold text-slate-900">
-                  {shippingFee === 0 ? <span className="text-emerald-600 font-bold">FREE (Orders &gt; ₹1,500)</span> : `₹${shippingFee}`}
+                  {shippingFee === 0 ? <span className="text-emerald-600 font-bold">FREE (Orders &gt; ₹1,500)</span> : formatInr(shippingFee)}
                 </span>
               </div>
               {effectiveDiscount > 0 && (
                 <div className="flex justify-between text-emerald-600 font-semibold">
                   <span>Coupon Discount ({appliedCoupon})</span>
-                  <span>-₹{effectiveDiscount.toLocaleString('en-IN')}</span>
+                  <span>-{formatInr(effectiveDiscount)}</span>
                 </div>
               )}
               <div className="flex justify-between text-sm font-bold text-slate-900 pt-2 border-t border-slate-200">
                 <span>Total Amount (INR)</span>
-                <span className="text-base text-amber-700">₹{finalTotal.toLocaleString('en-IN')}</span>
+                <span className="text-base text-amber-700">{formatInr(finalTotal)}</span>
               </div>
             </div>
 

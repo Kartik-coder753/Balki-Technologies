@@ -630,6 +630,7 @@ function calculateTrustedOrderAmount(
       quantity: number;
       lineTotal: number;
       image: string;
+      itemKind: 'package' | 'product';
     }>;
   };
 } {
@@ -669,6 +670,14 @@ function calculateTrustedOrderAmount(
       };
     }
 
+    if (prod.priceRequiresConfirmation || prod.price <= 0) {
+      return {
+        success: false,
+        code: 'PRICE_CONFIRMATION_REQUIRED',
+        error: `Price confirmation is required for "${prod.name}" before online checkout. Please submit a quote confirmation request.`
+      };
+    }
+
     if (rawQty > prod.stock) {
       return {
         success: false,
@@ -680,6 +689,8 @@ function calculateTrustedOrderAmount(
 
     const lineTotal = prod.price * rawQty;
     grossSubtotal += lineTotal;
+    const itemKind: 'package' | 'product' =
+      prod.itemKind || (prod.category === 'atl-packages' ? 'package' : 'product');
     itemBreakdown.push({
       productId: prod.id,
       sku: prod.sku,
@@ -687,7 +698,8 @@ function calculateTrustedOrderAmount(
       unitPrice: prod.price,
       quantity: rawQty,
       lineTotal,
-      image: prod.image
+      image: prod.image,
+      itemKind
     });
   }
 
@@ -1450,6 +1462,14 @@ export function createApiApp(): express.Express {
     const prod = products.find(p => p.id === productId || p.sku === productId);
     if (!prod) {
       return sendJsonError(res, 404, 'Product not found', 'PRODUCT_NOT_FOUND');
+    }
+    if (prod.priceRequiresConfirmation || prod.price <= 0) {
+      return sendJsonError(
+        res,
+        400,
+        `Price confirmation is required for "${prod.name}" before adding to cart.`,
+        'PRICE_CONFIRMATION_REQUIRED'
+      );
     }
     const qty = Number(quantity);
     if (!Number.isInteger(qty) || qty <= 0) {
@@ -2993,7 +3013,8 @@ export function createApiApp(): express.Express {
           productId: it.productId,
           productName: it.name,
           quantity: it.quantity,
-          estimatedUnitPrice: it.unitPrice
+          estimatedUnitPrice: it.unitPrice,
+          itemKind: it.itemKind
         })),
         subtotal: calc.data.subtotal,
         taxAmount: calc.data.taxAmount,

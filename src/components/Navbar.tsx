@@ -324,11 +324,11 @@ export const Navbar: React.FC<NavbarProps> = ({
     },
     {
       id: 'pkg-a',
-      name: 'AIM ATL Package A: Electronics, Dev & Sensors (65 Items)',
+      name: 'AIM ATL Package A: Electronics & IoT (111 Items)',
       tag: 'NITI Approved',
-      spec: 'Arduino UNO R4 Minima, ESP32, Breadboards, Sensor Suites, Power Units',
+      spec: 'Arduino UNO R4 Minima, Nano V3, ESP32, Sensors, Wanptek Power Supply & STEM Kits',
       category: 'packages' as const,
-      categoryLabel: 'Official ATL Packages',
+      categoryLabel: 'Complete Packages',
       badgeBg: 'bg-amber-100',
       badgeText: 'text-amber-800',
       searchQuery: 'Package A',
@@ -336,11 +336,11 @@ export const Navbar: React.FC<NavbarProps> = ({
     },
     {
       id: 'pkg-b',
-      name: 'AIM ATL Package B: Rapid Prototyping & Tools (35 Items)',
+      name: 'AIM ATL Package B: Robotics & Automation (29 Items)',
       tag: 'NITI Approved',
-      spec: 'EV Educational Prototyping Kit, Soldering Stations, Rotary Toolsets',
+      spec: 'NEMA17 Steppers, BO Geared Motors, WitBlox AI Kit, Autonomous Rover & EV Kit',
       category: 'packages' as const,
-      categoryLabel: 'Official ATL Packages',
+      categoryLabel: 'Complete Packages',
       badgeBg: 'bg-teal-100',
       badgeText: 'text-teal-800',
       searchQuery: 'Package B',
@@ -348,11 +348,11 @@ export const Navbar: React.FC<NavbarProps> = ({
     },
     {
       id: 'pkg-c',
-      name: 'AIM ATL Package C: Advanced Robotics & IoT (25 Items)',
+      name: 'AIM ATL Package C: AI/ML & Computer Vision (7 Items)',
       tag: 'NITI Approved',
-      spec: 'Meta Quest 3S VR Headset 128GB, AI Edge Neural Board, Advanced IoT',
+      spec: 'Raspberry Pi 5 8GB, Meta Quest 3S VR 128GB, Arduino TinyML Kit & ESP32-CAM',
       category: 'packages' as const,
-      categoryLabel: 'Official ATL Packages',
+      categoryLabel: 'Complete Packages',
       badgeBg: 'bg-indigo-100',
       badgeText: 'text-indigo-800',
       searchQuery: 'Package C',
@@ -360,11 +360,11 @@ export const Navbar: React.FC<NavbarProps> = ({
     },
     {
       id: 'pkg-d',
-      name: 'AIM ATL Package D: 3D Printers & Power Supplies (15 Items)',
+      name: 'AIM ATL Package D: 3D Printing & Prototyping (22 Items)',
       tag: 'NITI Approved',
-      spec: 'Creality K1C High-Speed 3D Printer, Wanptek WPS305H Bench DC Supply',
+      spec: 'Creality K1C 3D Printer, Artis 1500VA UPS, Filaments, 3D Pens & Hand Tools',
       category: 'packages' as const,
-      categoryLabel: 'Official ATL Packages',
+      categoryLabel: 'Complete Packages',
       badgeBg: 'bg-rose-100',
       badgeText: 'text-rose-800',
       searchQuery: 'Package D',
@@ -372,14 +372,14 @@ export const Navbar: React.FC<NavbarProps> = ({
     },
     {
       id: 'pkg-e',
-      name: 'AIM ATL Turnkey Package E: Complete 169-Item Turnkey Lab',
+      name: 'AIM ATL Package E: Complete Turnkey Lab (169 Items)',
       tag: 'Complete Lab',
-      spec: 'Full 169-Hardware setup with 12-Month Onsite Warranty & Teacher Training',
+      spec: 'Full 169-Hardware setup (Packages A+B+C+D) with 12-Month Warranty & Training',
       category: 'packages' as const,
-      categoryLabel: 'Official ATL Packages',
+      categoryLabel: 'Complete Packages',
       badgeBg: 'bg-amber-100',
       badgeText: 'text-amber-800',
-      searchQuery: '169 items',
+      searchQuery: 'Package E',
       productCategory: 'atl-packages' as ProductCategory
     },
 
@@ -625,7 +625,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
     setActiveTab('store');
     setTimeout(() => {
-      const el = document.getElementById('products-catalog');
+      const targetId = cat === 'atl-packages' ? 'products-catalogue' : 'individual-shop';
+      const el = document.getElementById(targetId) || document.getElementById('products-catalogue');
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
       } else {

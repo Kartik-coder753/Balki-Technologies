@@ -343,7 +343,7 @@ export const FeaturedProductSpotlight: React.FC<FeaturedProductSpotlightProps> =
                     </span>
                   </div>
                   <span className="text-[10px] sm:text-[11px] text-slate-500 block mt-1">
-                    Inclusive of 18% GST (₹{Math.round(flagshipProduct.price * 0.18 / 1.18).toLocaleString('en-IN')} ITC claimable) • Free Insured Pan-India Transit
+                    Inclusive of 18% GST (₹{(flagshipProduct.gstAmount ?? Number((flagshipProduct.price * 0.18 / 1.18).toFixed(2))).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ITC claimable) • Free Insured Pan-India Transit
                   </span>
                 </div>
 

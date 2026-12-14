@@ -35,6 +35,20 @@ export interface Product {
   gradeLevel: GradeLevel;
   price: number;
   originalPrice: number;
+  itemKind?: 'package' | 'product';
+  basePriceExclGst?: number;
+  gstRate?: number;
+  gstAmount?: number;
+  priceRequiresConfirmation?: boolean;
+  priceConfirmationReason?: string;
+  packageCode?: 'A' | 'B' | 'C' | 'D' | 'E';
+  quotationNo?: string;
+  quotationSNo?: number;
+  mergedQuotationSNos?: number[];
+  packageLineItemsCount?: number;
+  offeredMakeModel?: string;
+  componentType?: 'Consumable' | 'Non-Consumable';
+  isBenchmarkItem?: boolean;
   rating: number;
   reviewsCount: number;
   stock: number;
@@ -244,6 +258,7 @@ export interface OrderRequest {
     productName: string;
     quantity: number;
     estimatedUnitPrice: number;
+    itemKind?: 'package' | 'product';
   }[];
   subtotal?: number;
   taxAmount?: number;

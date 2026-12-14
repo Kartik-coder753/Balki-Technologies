@@ -33,6 +33,7 @@ import confetti from 'canvas-confetti';
 import { CartItem, Order, OrderRequest } from '../types';
 import { downloadTaxInvoice, downloadOrderRequestSummary } from '../utils/downloadHelpers';
 import { useAuth } from '../context/AuthContext';
+import { formatInr, getProductKindLabel } from '../utils/formatCurrency';
 import { doc, setDoc } from 'firebase/firestore';
 import { db, handleFirestoreError } from '../lib/firebase';
 import { safeFetchJson, extractErrorMessage } from '../utils/apiClient';
@@ -984,6 +985,47 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </div>
               </div>
 
+              {/* Order Items Preview (Package vs Individual Product Distinction) */}
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5 text-xs">
+                <div className="flex items-center justify-between pb-1.5 border-b border-slate-200">
+                  <span className="font-bold text-slate-800 uppercase tracking-wide text-[11px]">
+                    Order Line Items ({cartItems.length})
+                  </span>
+                  <span className="text-[10px] text-slate-500 font-medium">
+                    Packages &amp; Individual Items
+                  </span>
+                </div>
+                <div className="divide-y divide-slate-200/70 max-h-40 overflow-y-auto">
+                  {cartItems.map((item) => {
+                    const kindLabel = getProductKindLabel(item.product.itemKind, item.product.category);
+                    return (
+                      <div key={item.product.id} className="py-2 flex items-center justify-between gap-2 text-[11px]">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span
+                              className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0 ${
+                                kindLabel === 'Complete Package'
+                                  ? 'bg-indigo-100 text-indigo-800 border border-indigo-200'
+                                  : 'bg-cyan-100 text-cyan-800 border border-cyan-200'
+                              }`}
+                            >
+                              {kindLabel}
+                            </span>
+                            <span className="font-semibold text-slate-900 truncate">{item.product.name}</span>
+                          </div>
+                          <span className="text-slate-500 block text-[10px] mt-0.5 font-mono">
+                            SKU: {item.product.sku} • Qty: {item.quantity} × {formatInr(item.product.price)}
+                          </span>
+                        </div>
+                        <span className="font-mono font-bold text-slate-900 shrink-0">
+                          {formatInr(item.product.price * item.quantity)}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Authoritative Final Price Breakdown */}
               <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-xs">
                 <div className="flex items-center justify-between pb-1.5 border-b border-slate-200">
@@ -1000,13 +1042,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <div className="flex justify-between">
                     <span>Taxable Value (Excl. GST):</span>
                     <span className="font-semibold text-slate-900 font-mono">
-                      ₹{displaySubtotal.toLocaleString('en-IN')}
+                      {formatInr(displaySubtotal)}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span>Included 18% GST (Indian Standard IGST):</span>
                     <span className="font-semibold text-slate-900 font-mono">
-                      ₹{displayTax.toLocaleString('en-IN')}
+                      {formatInr(displayTax)}
                     </span>
                   </div>
                   <div className="flex justify-between">
@@ -1015,14 +1057,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       {displayShipping === 0 ? (
                         <span className="text-emerald-600 font-bold">FREE (Orders &gt; ₹1,500)</span>
                       ) : (
-                        `₹${displayShipping}`
+                        formatInr(displayShipping)
                       )}
                     </span>
                   </div>
                   {displayDiscount > 0 && (
                     <div className="flex justify-between text-emerald-600 font-semibold">
                       <span>Applied Coupon Discount ({appliedCoupon || 'PROMO'}):</span>
-                      <span className="font-mono">-₹{displayDiscount.toLocaleString('en-IN')}</span>
+                      <span className="font-mono">-{formatInr(displayDiscount)}</span>
                     </div>
                   )}
                   <div className="flex justify-between items-center text-sm font-bold text-slate-900 pt-2 border-t border-slate-200">
@@ -1031,7 +1073,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       {isCalculating && <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-600" />}
                     </div>
                     <span className="text-base text-amber-700 font-mono font-black">
-                      ₹{displayTotal.toLocaleString('en-IN')}
+                      {formatInr(displayTotal)}
                     </span>
                   </div>
                 </div>
@@ -1295,24 +1337,38 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <div className="flex justify-between items-center pb-1 border-b border-slate-200/80">
                       <span className="font-bold text-slate-800">STEM Hardware Items ({createdOrder.items.length})</span>
                       <span className="font-bold text-amber-800 font-mono text-sm">
-                        Payable: ₹{createdOrder.totalAmount.toLocaleString('en-IN')}
+                        Payable: {formatInr(createdOrder.totalAmount)}
                       </span>
                     </div>
 
                     <div className="divide-y divide-slate-200/70 max-h-36 overflow-y-auto">
-                      {createdOrder.items.map((item, idx) => (
-                        <div key={idx} className="py-1.5 flex items-center justify-between text-[11px]">
-                          <div className="pr-2">
-                            <span className="font-semibold text-slate-900">{item.product.name}</span>
-                            <span className="text-slate-500 block text-[10px]">
-                              Qty: {item.quantity} × ₹{item.product.price.toLocaleString('en-IN')}
+                      {createdOrder.items.map((item, idx) => {
+                        const kindLabel = getProductKindLabel(item.product.itemKind, item.product.category);
+                        return (
+                          <div key={idx} className="py-1.5 flex items-center justify-between text-[11px]">
+                            <div className="pr-2">
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span
+                                  className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider ${
+                                    kindLabel === 'Complete Package'
+                                      ? 'bg-indigo-100 text-indigo-800 border border-indigo-200'
+                                      : 'bg-cyan-100 text-cyan-800 border border-cyan-200'
+                                  }`}
+                                >
+                                  {kindLabel}
+                                </span>
+                                <span className="font-semibold text-slate-900">{item.product.name}</span>
+                              </div>
+                              <span className="text-slate-500 block text-[10px]">
+                                Qty: {item.quantity} × {formatInr(item.product.price)}
+                              </span>
+                            </div>
+                            <span className="font-mono font-bold text-slate-900 shrink-0">
+                              {formatInr(item.product.price * item.quantity)}
                             </span>
                           </div>
-                          <span className="font-mono font-bold text-slate-900 shrink-0">
-                            ₹{(item.product.price * item.quantity).toLocaleString('en-IN')}
-                          </span>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -1566,22 +1622,36 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <div className="flex justify-between items-center border-b border-slate-200 pb-2">
                   <span className="font-bold text-slate-800">Requested Hardware & Estimated Amount</span>
                   <span className="font-bold text-amber-800 font-mono">
-                    ₹{(createdRequest.requestedAmount || createdRequest.finalAmount || 0).toLocaleString('en-IN')}
+                    {formatInr(createdRequest.requestedAmount || createdRequest.finalAmount || 0)}
                   </span>
                 </div>
 
                 <div className="divide-y divide-slate-200/80">
-                  {createdRequest.requestedProducts.map((item, idx) => (
-                    <div key={idx} className="py-2 flex items-center justify-between text-[11px]">
-                      <div>
-                        <div className="font-semibold text-slate-900">{item.productName}</div>
-                        <div className="text-slate-500">Quantity: {item.quantity} × ₹{item.estimatedUnitPrice.toLocaleString('en-IN')}</div>
+                  {createdRequest.requestedProducts.map((item, idx) => {
+                    const kindLabel = getProductKindLabel(item.itemKind);
+                    return (
+                      <div key={idx} className="py-2 flex items-center justify-between text-[11px]">
+                        <div>
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span
+                              className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider ${
+                                kindLabel === 'Complete Package'
+                                  ? 'bg-indigo-100 text-indigo-800 border border-indigo-200'
+                                  : 'bg-cyan-100 text-cyan-800 border border-cyan-200'
+                              }`}
+                            >
+                              {kindLabel}
+                            </span>
+                            <span className="font-semibold text-slate-900">{item.productName}</span>
+                          </div>
+                          <div className="text-slate-500 mt-0.5">Quantity: {item.quantity} × {formatInr(item.estimatedUnitPrice)}</div>
+                        </div>
+                        <div className="font-mono font-bold text-slate-900">
+                          {formatInr(item.estimatedUnitPrice * item.quantity)}
+                        </div>
                       </div>
-                      <div className="font-mono font-bold text-slate-900">
-                        ₹{(item.estimatedUnitPrice * item.quantity).toLocaleString('en-IN')}
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 <div className="pt-2 border-t border-slate-200 text-[11px] text-slate-600 grid grid-cols-1 sm:grid-cols-2 gap-2">

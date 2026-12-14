@@ -1,548 +1,268 @@
-import { Product, InventoryItem } from '../types';
+import { Product, InventoryItem, GradeLevel, ProductCategory } from '../types';
+import {
+  ATL_QUOTATION_PACKAGES,
+  ALL_ATL_LINE_ITEMS,
+  ATLLineItem,
+  ATLQuotationPackage
+} from './atlQuotationPackagesData';
 
-export const ATL_PRODUCTS: Product[] = [
-  // --- 1. MASTER TURNKEY LAB PACKAGES (Non-repeating dedicated laboratory imagery) ---
-  {
-    id: 'pkg-prod-e',
-    name: 'Package E – Complete ATL Equipment Package (Master Turnkey 169-Item Lab Solution)',
-    category: 'atl-packages',
-    gradeLevel: 'All Grades',
-    price: 697334,
-    originalPrice: 697334,
-    rating: 5.0,
-    reviewsCount: 210,
-    stock: 18,
-    minStockAlert: 2,
-    sku: 'BALKI-ATL-PKG-E-169',
-    warehouseLocation: 'Hyderabad Central Logistics Hub',
-    image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
+const roundPaise = (val: number): number => Number(val.toFixed(2));
+
+const PACKAGE_IMAGE_MAP: Record<string, { primary: string; gallery: string[]; sku: string; warehouse: string; grade: GradeLevel; rating: number; reviews: number; stock: number }> = {
+  'pkg-e': {
+    primary: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
     gallery: [
       'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
-      '/src/assets/images/atl_turnkey_lab_1792018813842.jpg'
+      '/products/creality_k1c_3d_printer.png',
+      '/products/arduino_uno_r4_minima.png'
     ],
-    shortDesc: 'The definitive all-in-one Atal Tinkering Lab setup covering Packages A + B + C + D combined (all 169 line items as per AIM Guidelines 2026).',
-    description: 'Package E encompasses all 169 line items mandated by the Atal Innovation Mission (AIM), NITI Aayog guidelines (2026). It combines Electronics & IoT (Package A - 111 items), Robotics & Automation (Package B - 29 items), AI/ML & Computer Vision (Package C - 7 items), and 3D Printing & Prototyping (Package D - 22 items) into an integrated laboratory consignment with free onsite training and 12-month replacement warranty.',
-    features: [
-      'Comprehensive coverage of all 169 official AIM ATL materials in one shipment',
-      'Net Sub-total: ₹5,90,960.62 | Statutory 18% GST: ₹1,06,372.91 | Net Total: ₹6,97,334.00',
-      'Includes high-speed Creality K1C 3D printer, Raspberry Pi 5 8GB, Meta Quest 3S VR, and 20x Arduino UNO R4',
-      'Accompanied by 2-day on-site educator masterclasses and turnkey ATL inauguration kit',
-      'Full statutory GST B2B invoice with input tax credit for institutions'
-    ],
-    whatsInBox: [
-      'Package A: 111 Items (Microcontrollers, Sensors, Displays, Power Supplies, Wires)',
-      'Package B: 29 Items (Motors, Motor Drivers, Chassis, Wheels, Relays, EV Kit, Autonomous Rover)',
-      'Package C: 7 Items (Raspberry Pi 5 8GB, Meta Quest 3S VR, TinyML Kit, ESP32-CAMs)',
-      'Package D: 22 Items (Creality K1C 3D Printer, Artis UPS, 3D Pens, Filaments, Tools)'
-    ],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
+    sku: 'BALKI-ATL-PKG-E-169',
+    warehouse: 'Hyderabad Central Logistics Hub',
+    grade: 'All Grades',
+    rating: 5.0,
+    reviews: 210,
+    stock: 18
   },
-  {
-    id: 'pkg-prod-a',
-    name: 'Package A – Electronics & IoT Equipment Package (111 Items)',
-    category: 'atl-packages',
-    gradeLevel: 'All Grades',
-    price: 225414,
-    originalPrice: 225414,
-    rating: 4.95,
-    reviewsCount: 178,
-    stock: 25,
-    minStockAlert: 3,
-    sku: 'BALKI-ATL-PKG-A-111',
-    warehouseLocation: 'Hyderabad Central Logistics Hub',
-    image: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=1200&q=80',
+  'pkg-a': {
+    primary: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=1200&q=80',
     gallery: [
       'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=1200&q=80',
-      '/src/assets/images/iot_electronics_kit_1792018814258.jpg'
+      '/products/arduino_uno_r4_minima.png',
+      '/products/wanptek_dc_power_supply.png'
     ],
-    shortDesc: 'Complete 111-item consignment of microcontrollers, IoT boards, sensors, displays, and laboratory power supplies.',
-    description: 'Equips school Atal Tinkering Labs with 20x Arduino UNO R4 Minima boards, 10x Nano V3 Type-C, 15x ESP32 WiFi+Bluetooth boards, complete MQ gas sensor suites, ultrasonic sensors, Wanptek 30V/5A DC power supply, and specialized Bio-Tech & Agri-Tech STEM kits.',
-    features: [
-      '111 Distinct line items strictly conforming to AIM ATL Guidelines 2026',
-      'Sub-total: ₹1,91,028.57 | GST @ 18%: ₹34,385.14 | Grand Total: ₹2,25,414.00',
-      'Thousands of consumables: 5000+ LEDs, 2000+ Jumper cables, 400m Hook-up wires',
-      'Includes Bio-Tech, Agri-Tech, Water/Sanitation, and Solar Energy experiment kits'
-    ],
-    whatsInBox: [
-      '20x Arduino UNO R4 Minima & 10x ATmega328P Nano V3 Type-C',
-      '15x ESP32-WROOM-32 & 6x ESP8266 NodeMCU CP2102',
-      '40x HC-SR04 Ultrasonic & 20x HC-SR501 PIR Motion Sensors',
-      '1x Wanptek 30V/5A Adjustable DC Power Supply & Solar Energy Kit'
-    ],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
+    sku: 'BALKI-ATL-PKG-A-111',
+    warehouse: 'Hyderabad Central Logistics Hub',
+    grade: 'All Grades',
+    rating: 4.95,
+    reviews: 178,
+    stock: 25
   },
-  {
-    id: 'pkg-prod-b',
-    name: 'Package B – Robotics & Automation Equipment Package (29 Items)',
-    category: 'atl-packages',
-    gradeLevel: 'All Grades',
-    price: 119122,
-    originalPrice: 119122,
-    rating: 4.9,
-    reviewsCount: 142,
-    stock: 30,
-    minStockAlert: 4,
-    sku: 'BALKI-ATL-PKG-B-29',
-    warehouseLocation: 'Bengaluru Depot',
-    image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80',
+  'pkg-b': {
+    primary: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80',
     gallery: [
       'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80',
-      '/src/assets/images/robotics_automation_kit_1792018814223.jpg'
+      '/products/ev_educational_prototyping_kit.png',
+      '/products/robotic_arm_mobile_control.jpg'
     ],
-    shortDesc: 'Comprehensive 29-item robotics hardware suite: NEMA17 steppers, BO geared motors, chassis, autonomous rovers & EV kits.',
-    description: 'Powers school robotics programs with 20x NEMA17 Stepper Motors (JK42HS48) with A4988 drivers, 72x BO geared motors, 10x aluminum 2WD robot chassis, Balki Smart 4WD Autonomous Navigation Kit, WitBlox AI Robotics kit, Mechanix steel modular kit, and an educational Electric Vehicle (EV) kit.',
-    features: [
-      '29 High-grade mechanical & electromechanical line items',
-      'Sub-total: ₹1,00,951.25 | GST @ 18%: ₹18,171.23 | Grand Total: ₹1,19,122.00',
-      'Covers mobile rovers, automated conveyor systems, industrial automation, and EV physics',
-      '12-Month replacement warranty on non-consumable robotics kits'
-    ],
-    whatsInBox: [
-      '20x JK42HS48 NEMA17 Stepper Motors with A4988 Drivers',
-      '72x BO Geared Motors & 20x 65mm High-Grip Robot Wheels',
-      '10x Red 2WD Aluminum Smart Robot Car Chassis Kits',
-      '1x Autonomous 4WD Smart Rover Kit + 1x WitBlox AI Kit + 1x EV Prototyping Kit'
-    ],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
+    sku: 'BALKI-ATL-PKG-B-29',
+    warehouse: 'Bengaluru Depot',
+    grade: 'All Grades',
+    rating: 4.9,
+    reviews: 142,
+    stock: 30
   },
-  {
-    id: 'pkg-prod-c',
-    name: 'Package C – AI/ML & Computer Vision Equipment Package (7 Items)',
-    category: 'atl-packages',
-    gradeLevel: 'Class 9-10',
-    price: 214766,
-    originalPrice: 214766,
-    rating: 4.98,
-    reviewsCount: 95,
-    stock: 20,
-    minStockAlert: 2,
-    sku: 'BALKI-ATL-PKG-C-07',
-    warehouseLocation: 'Hyderabad Central Logistics Hub',
-    image: 'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=1200&q=80',
+  'pkg-c': {
+    primary: 'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=1200&q=80',
     gallery: [
       'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=1200&q=80',
-      '/src/assets/images/ai_vision_kit_1792018815040.jpg'
+      '/products/meta_quest_3s_vr.png'
     ],
-    shortDesc: 'High-end advanced computing package: 4x Raspberry Pi 5 8GB, Meta Quest 3S VR headset, and TinyML starter kits.',
-    description: 'Enables high school students to build computer vision, neural classification, and augmented reality models. Features 4x Raspberry Pi 5 Model 8GB RAM computers, Meta Quest 3S VR Headset 128GB with Touch Plus controllers, official Arduino TinyML kits with Nano 33 BLE & OV7675 camera, and optical fingerprint sensors.',
-    features: [
-      'Cutting-edge edge AI and spatial computing hardware',
-      'Sub-total: ₹1,82,005.00 | GST @ 18%: ₹32,760.90 | Grand Total: ₹2,14,766.00',
-      'Deploy real machine learning models locally on edge devices without cloud dependency',
-      'Compatible with Python, TensorFlow Lite Micro, OpenCV, and Unity VR'
-    ],
-    whatsInBox: [
-      '4x Raspberry Pi 5 Model 8GB RAM Single Board Computers',
-      '1x Meta Quest 3S VR Headset (With Controllers) - 128GB',
-      '2x Official Arduino TinyML Starter Kits AKX00028 with OV7675 Camera',
-      '11x ESP32-CAM & ESP32-CAM-MB Boards + 4x R307S Fingerprint Sensors'
-    ],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
+    sku: 'BALKI-ATL-PKG-C-07',
+    warehouse: 'Hyderabad Central Logistics Hub',
+    grade: 'Class 9-10',
+    rating: 4.98,
+    reviews: 95,
+    stock: 20
   },
-  {
-    id: 'pkg-prod-d',
-    name: 'Package D – 3D Printing & Rapid Prototyping Equipment Package (22 Items)',
-    category: 'atl-packages',
-    gradeLevel: 'All Grades',
-    price: 138031,
-    originalPrice: 138031,
-    rating: 4.92,
-    reviewsCount: 118,
-    stock: 22,
-    minStockAlert: 3,
-    sku: 'BALKI-ATL-PKG-D-22',
-    warehouseLocation: 'Hyderabad Central Logistics Hub',
-    image: 'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=1200&q=80',
+  'pkg-d': {
+    primary: 'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=1200&q=80',
     gallery: [
       'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=1200&q=80',
-      '/src/assets/images/printer_prototyping_kit_1792018815179.jpg'
+      '/products/creality_k1c_3d_printer.png'
     ],
-    shortDesc: 'Professional prototyping lab: Creality K1C CoreXY 3D printer, Artis 1500VA UPS, 3D pens, and workshop materials.',
-    description: 'Transform digital CAD designs into physical inventions. Includes the flagship Creality K1C High-Speed 3D Printer (600mm/s), Artis 1500VA dedicated line interactive UPS, 6kg filaments (PLA + TPU), 5x 3D Pens LT-3 Series, acrylic sheets, MDF boards, balsa wood, and Taparia workshop hand tools.',
+    sku: 'BALKI-ATL-PKG-D-22',
+    warehouse: 'Hyderabad Central Logistics Hub',
+    grade: 'All Grades',
+    rating: 4.92,
+    reviews: 118,
+    stock: 22
+  }
+};
+
+function buildPackageProduct(pkg: ATLQuotationPackage): Product {
+  const pkgLetter = pkg.id.replace('pkg-', '').toUpperCase() as 'A' | 'B' | 'C' | 'D' | 'E';
+  const meta = PACKAGE_IMAGE_MAP[pkg.id] || PACKAGE_IMAGE_MAP['pkg-e'];
+  return {
+    id: `pkg-prod-${pkgLetter.toLowerCase()}`,
+    name: `${pkg.code} – ${pkg.title} (${pkg.lineItemsCount} Items)`,
+    category: 'atl-packages',
+    gradeLevel: meta.grade,
+    price: pkg.grandTotal,
+    originalPrice: pkg.grandTotal,
+    itemKind: 'package',
+    basePriceExclGst: pkg.subTotal,
+    gstRate: pkg.gstRate,
+    gstAmount: pkg.gstAmount,
+    packageCode: pkgLetter,
+    quotationNo: pkg.quotationNo,
+    packageLineItemsCount: pkg.lineItemsCount,
+    rating: meta.rating,
+    reviewsCount: meta.reviews,
+    stock: meta.stock,
+    minStockAlert: 2,
+    sku: meta.sku,
+    warehouseLocation: meta.warehouse,
+    image: meta.primary,
+    gallery: meta.gallery,
+    shortDesc: `${pkg.scope} Complete ${pkg.lineItemsCount}-item official ATL package (${pkg.quotationNo}).`,
+    description: `${pkg.code} (${pkg.title}) comprises all ${pkg.lineItemsCount} line items specified under ${pkg.reference}. Complete package pricing: Sub-total (Excl. GST) ₹${pkg.subTotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} + 18% GST ₹${pkg.gstAmount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (Round-off ${pkg.roundOff >= 0 ? '+' : ''}${pkg.roundOff.toFixed(2)}) = Grand Total ₹${pkg.grandTotal.toLocaleString('en-IN')}. Includes 12-month warranty and institutional B2B GST invoice.`,
     features: [
-      '22 Essential rapid prototyping and digital fabrication line items',
-      'Sub-total: ₹1,16,975.80 | GST @ 18%: ₹21,055.64 | Grand Total: ₹1,38,031.00',
-      'Creality K1C printer features AI camera, hardened nozzle, and carbon fiber capability',
-      'Full assortment of laser acrylic sheets, MDF boards, balsa wood, and mechanical tools'
+      `Official Quotation Ref: ${pkg.quotationNo} (${pkg.lineItemsCount} included line items)`,
+      `Package Total: ₹${pkg.subTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })} Excl. GST + ₹${pkg.gstAmount.toLocaleString('en-IN', { minimumFractionDigits: 2 })} (18% GST) = ₹${pkg.grandTotal.toLocaleString('en-IN')} Incl. GST`,
+      ...pkg.highlights
     ],
-    whatsInBox: [
-      '1x Creality K1C High-Speed CoreXY 3D Printer',
-      '1x Artis 1500VA Line Interactive Dedicated UPS',
-      '5kg PLA + 1kg TPU Multi-Colour Filaments & 5x Dry Boxes',
-      '5x 3D Pens LT-3 Series + Taparia Hacksaws, Pliers & Tweezers'
-    ],
+    whatsInBox: pkg.lineItems.map(
+      (it) => `S.No ${it.sNo}: ${it.qty}x ${it.offeredMakeModel} (${it.atlItemName} · ${it.type})`
+    ),
     nepAligned: true,
     atlCertified: true,
     warrantyMonths: 12
-  },
+  };
+}
 
-  // --- 2. MICROCONTROLLERS & IOT ('microcontrollers') ---
-  {
-    id: 'mat-prod-1',
-    name: 'Arduino UNO R4 Minima Board (Item 1, Package A)',
-    category: 'microcontrollers',
-    gradeLevel: 'Class 6-8',
-    price: 1106,
-    originalPrice: 1106,
-    rating: 4.95,
-    reviewsCount: 88,
-    stock: 120,
-    minStockAlert: 20,
+// Ordered packages: Complete Package E first, followed by A, B, C, D
+const ORDERED_PACKAGE_IDS = ['pkg-e', 'pkg-a', 'pkg-b', 'pkg-c', 'pkg-d'];
+export const ATL_PACKAGES: Product[] = ORDERED_PACKAGE_IDS
+  .map((id) => ATL_QUOTATION_PACKAGES.find((p) => p.id === id))
+  .filter((p): p is ATLQuotationPackage => Boolean(p))
+  .map(buildPackageProduct);
+
+// Duplicate & Confirmation Rules from Official 169-Item Quotation Audit:
+// - sNo 78 duplicates sNo 69 ('Sound Detection Sensor Module for Arduino Robots', ₹60.00 excl. GST) -> merged into mat-prod-69
+// - sNo 128 duplicates sNo 127 ('JK42HS48-1684-01 NEMA17 Stepper Motor + A4988 driver', ₹985.00 excl. GST) -> merged into mat-prod-127
+// - sNo 166 ('Mini Hacksaw blades') is listed at ₹0.00 ("Included with Mini Hacksaw Frame") -> flagged priceRequiresConfirmation
+// - sNo 125 ('Water Solenoid Valve') carries description & rate of YF-S201 Water Flow Sensor (sNo 77) -> flagged priceRequiresConfirmation
+const SKIPPED_DUPLICATE_SNOS = new Set<number>([78, 128]);
+
+interface CuratedProductOverride {
+  name?: string;
+  sku?: string;
+  gradeLevel?: GradeLevel;
+  warehouseLocation?: string;
+  image?: string;
+  gallery?: string[];
+  shortDesc?: string;
+  description?: string;
+  features?: string[];
+  whatsInBox?: string[];
+  stock?: number;
+  minStockAlert?: number;
+  rating?: number;
+  reviewsCount?: number;
+  mergedQuotationSNos?: number[];
+  priceRequiresConfirmation?: boolean;
+  priceConfirmationReason?: string;
+}
+
+const CURATED_LINE_ITEM_OVERRIDES: Record<number, CuratedProductOverride> = {
+  1: {
+    name: 'Arduino UNO R4 Minima Board (ATL Item 1)',
     sku: 'BALKI-ATL-A01-UNOR4',
-    warehouseLocation: 'Hyderabad Central Logistics Hub',
+    gradeLevel: 'Class 6-8',
     image: '/products/arduino_uno_r4_minima.png',
     shortDesc: 'Next-gen 32-bit Renesas RA4M1 ARM Cortex-M4 microcontroller board running at 48MHz with 256KB Flash.',
-    description: 'The official Arduino UNO R4 Minima features a powerful 32-bit architecture with 12-bit DAC, CAN bus support, and increased SRAM (32KB). 100% pin-compatible with classic Arduino shields while executing operations up to 3x faster.',
+    description: 'The official Arduino UNO R4 Minima features a 32-bit Renesas RA4M1 processor with 12-bit DAC, CAN bus support, and 32KB SRAM. Compatible with classic Arduino shields while executing operations up to 3x faster.',
     features: ['Renesas RA4M1 32-bit ARM Cortex-M4 @ 48MHz', '5V operating voltage with up to 24V input tolerance', 'Built-in 12-bit DAC, CAN bus, and operational amplifier', 'USB-C high-speed programming interface'],
-    whatsInBox: ['1x Arduino UNO R4 Minima Board', '1x High-Speed USB Type-C Cable', '1x Quickstart Pinout Reference Card'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
+    whatsInBox: ['1x Arduino UNO R4 Minima Board', '1x Quickstart Pinout Reference'],
+    stock: 120,
+    minStockAlert: 20,
+    rating: 4.95,
+    reviewsCount: 88
   },
-  {
-    id: 'mat-prod-2',
-    name: 'ATmega328P 5V Nano V3.0 Development Board 16MHz Type-C (Item 2, Package A)',
-    category: 'microcontrollers',
-    gradeLevel: 'Class 6-8',
-    price: 516,
-    originalPrice: 516,
-    rating: 4.9,
-    reviewsCount: 64,
-    stock: 95,
-    minStockAlert: 15,
+  2: {
+    name: 'ATmega328P 5V Nano V3.0 Development Board Type-C (ATL Item 2)',
     sku: 'BALKI-ATL-A02-NANOV3',
-    warehouseLocation: 'Hyderabad Central Logistics Hub',
+    gradeLevel: 'Class 6-8',
     image: 'https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=800&q=80',
     shortDesc: 'Compact breadboard-friendly ATmega328P microcontroller with CH340 USB-C interface for embedded robotics.',
-    description: 'Designed for compact wearable and rover installations. Operates at 16MHz clock with 32KB flash memory, 14 digital I/O pins, and 8 analog inputs on a breadboard-friendly DIP-30 footprint.',
-    features: ['ATmega328P 16MHz processor with CH340G USB controller', 'Modern USB Type-C interface', '8 Analog input pins (A0-A7)', 'Breadboard pluggable form factor'],
-    whatsInBox: ['1x ATmega328P Nano V3.0 Board (Pre-soldered headers)', '1x USB Type-C Cable'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
+    description: 'Designed for compact wearable and rover installations. Operates at 16MHz clock with 32KB flash memory, 14 digital I/O pins, and 8 analog inputs on a breadboard-friendly footprint.',
+    features: ['ATmega328P 16MHz processor with CH340 USB controller', 'Modern USB Type-C interface', '8 Analog input pins (A0-A7)', 'Breadboard pluggable form factor'],
+    whatsInBox: ['1x ATmega328P Nano V3.0 Board (Pre-soldered headers)'],
+    stock: 95,
+    minStockAlert: 15,
+    rating: 4.9,
+    reviewsCount: 64
   },
-  {
-    id: 'mat-prod-3',
-    name: 'ESP32-WROOM-32 38Pin WiFi+Bluetooth Dual Core Board (Item 3, Package A)',
-    category: 'microcontrollers',
-    gradeLevel: 'Class 9-10',
-    price: 606,
-    originalPrice: 606,
-    rating: 4.94,
-    reviewsCount: 112,
-    stock: 140,
-    minStockAlert: 20,
+  3: {
+    name: 'ESP32-WROOM-32 38-Pin WiFi + Bluetooth Dual-Core Board (ATL Item 3)',
     sku: 'BALKI-ATL-A03-ESP32',
+    gradeLevel: 'Class 9-10',
     warehouseLocation: 'Bengaluru Depot',
     image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
-    shortDesc: 'High-performance dual-core Xtensa 32-bit LX6 microcontroller with 2.4GHz Wi-Fi and Bluetooth BLE 4.2.',
-    description: 'The premier platform for IoT and smart city automation in school ATL labs. Features dual cores running up to 240MHz, capacitive touch sensors, Hall sensor, and deep-sleep ultra-low power consumption.',
-    features: ['Dual-core Xtensa LX6 microprocessor up to 240MHz', 'Integrated 802.11 b/g/n Wi-Fi and Bluetooth v4.2 BR/EDR and BLE', '520KB SRAM + 4MB external SPI flash', 'Rich peripherals: capacitive touch, ADC, DAC, UART, SPI, I2C, PWM'],
-    whatsInBox: ['1x ESP32-WROOM-32 38-Pin Development Board', '1x Micro-USB Programming Cable'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
+    shortDesc: 'High-performance dual-core Xtensa 32-bit LX6 microcontroller with 2.4GHz Wi-Fi and Bluetooth BLE.',
+    description: 'The premier platform for IoT and smart city automation in school ATL labs. Features dual cores running up to 240MHz, capacitive touch sensors, Hall sensor, and deep-sleep low power consumption.',
+    features: ['Dual-core Xtensa LX6 microprocessor up to 240MHz', 'Integrated 802.11 b/g/n Wi-Fi and Bluetooth v4.2 BLE', '520KB SRAM + 4MB external SPI flash', 'Rich peripherals: capacitive touch, ADC, DAC, UART, SPI, I2C, PWM'],
+    whatsInBox: ['1x ESP32-WROOM-32 38-Pin Development Board'],
+    stock: 140,
+    minStockAlert: 20,
+    rating: 4.94,
+    reviewsCount: 112
   },
-  {
-    id: 'mat-prod-141',
-    name: 'Raspberry Pi 5 Model 8GB RAM Single Board Computer (Item 141, Package C)',
-    category: 'microcontrollers',
-    gradeLevel: 'Class 11-12',
-    price: 29499,
-    originalPrice: 29499,
-    rating: 4.98,
-    reviewsCount: 76,
-    stock: 35,
-    minStockAlert: 5,
-    sku: 'BALKI-ATL-C01-RPI5-8GB',
-    warehouseLocation: 'Hyderabad Central Logistics Hub',
-    image: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=800&q=80',
-    shortDesc: '64-bit quad-core Arm Cortex-A76 processor @ 2.4GHz with 8GB LPDDR4X SDRAM and VideoCore VII GPU.',
-    description: 'Deliver desktop-class performance and advanced computer vision in your ATL lab. Delivers 2-3x the CPU speed of Raspberry Pi 4, featuring dual 4Kp60 HDMI display outputs, PCIe 2.0 interface, and dual-band Wi-Fi.',
-    features: ['2.4GHz quad-core 64-bit Arm Cortex-A76 CPU', '8GB high-speed LPDDR4X-4267 SDRAM', 'Dual 4Kp60 micro-HDMI display outputs with HDR support', 'PCIe 2.0 interface for fast NVMe storage expansion'],
-    whatsInBox: ['1x Raspberry Pi 5 8GB Board', '1x Official Active Cooler Heatsink Fan', '1x 27W USB-C Power Supply', '1x Micro-HDMI to Standard HDMI Cable'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
-  },
-  {
-    id: 'mat-prod-147',
-    name: 'Official Arduino Tiny Machine Learning Kit AKX00028 Starter Bundle (Item 147, Package C)',
-    category: 'microcontrollers',
-    gradeLevel: 'Class 9-10',
-    price: 10029,
-    originalPrice: 10029,
-    rating: 4.92,
-    reviewsCount: 48,
-    stock: 28,
-    minStockAlert: 4,
-    sku: 'BALKI-ATL-C07-TINYML',
-    warehouseLocation: 'Hyderabad Central Logistics Hub',
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
-    shortDesc: 'Official TinyML bundle with Arduino Nano 33 BLE Sense, OV7675 camera module & custom carrier shield.',
-    description: 'Developed in collaboration with Harvard and TensorFlow. Enables students to train practical deep neural network models on a PC and run inference directly on the Nordic nRF52840 Cortex-M4 microcontroller.',
-    features: ['Arduino Nano 33 BLE Sense with onboard 9-axis IMU, microphone, and gesture sensors', 'OV7675 Camera module with custom carrier shield', 'Directly compatible with Edge Impulse machine learning workflow', 'Pre-configured code libraries for voice keyword spotting and gesture detection'],
-    whatsInBox: ['1x Arduino Nano 33 BLE Sense Board', '1x OV7675 Camera Module', '1x Arduino Tiny Machine Learning Shield', '1x Micro-USB Cable'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
-  },
-
-  // --- 3. SENSORS & AUTOMATION MODULES ('sensors') ---
-  {
-    id: 'mat-prod-65',
-    name: 'HC-SR04 Ultrasonic Range Finder Sensor Module (Item 65, Package A)',
-    category: 'sensors',
-    gradeLevel: 'Class 6-8',
-    price: 102,
-    originalPrice: 102,
-    rating: 4.88,
-    reviewsCount: 220,
-    stock: 350,
-    minStockAlert: 50,
+  65: {
+    name: 'HC-SR04 Ultrasonic Range Finder Sensor Module (ATL Item 65)',
     sku: 'BALKI-ATL-A65-HCSR04',
-    warehouseLocation: 'Hyderabad Central Logistics Hub',
+    gradeLevel: 'Class 6-8',
     image: 'https://images.unsplash.com/photo-1618042164219-62c820f10723?auto=format&fit=crop&w=800&q=80',
     shortDesc: 'Non-contact ultrasonic echolocation distance sensor measuring from 2cm to 400cm with 3mm precision.',
-    description: 'The standard distance measurement sensor for robotics obstacle avoidance and liquid level monitoring. Operates at 5V, emitting a 40kHz ultrasonic burst and measuring echo bounce return latency.',
-    features: ['Measuring range: 2cm to 400cm (0.8" to 157")', 'Accuracy: 3mm resolution', 'Operating voltage: 5V DC at 15mA', 'Trigger and Echo digital GPIO interface'],
-    whatsInBox: ['1x HC-SR04 Ultrasonic Sensor Module', '4x Female-to-Female DuPont Jumper Wires'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
-  },
-  {
-    id: 'mat-prod-107',
-    name: 'Environmental Air Quality & Gas Monitoring Station (DHT + MQ-135 + 16x2 LCD) (Item 107, Package A)',
-    category: 'sensors',
-    gradeLevel: 'Class 9-10',
-    price: 2087,
-    originalPrice: 2087,
-    rating: 4.95,
-    reviewsCount: 52,
-    stock: 45,
-    minStockAlert: 6,
-    sku: 'BALKI-ATL-A107-ENVIRO',
-    warehouseLocation: 'Hyderabad Central Logistics Hub',
-    image: '/products/environmental_station_lcd.jpg',
-    gallery: [
-      '/products/environmental_station_lcd.jpg',
-      '/src/assets/images/air_quality_station_1792086691081.jpg'
-    ],
-    shortDesc: 'Complete environmental monitoring station with Arduino UNO, DHT11/22 sensor, MQ-135 gas detector, buzzer & 16x2 LCD screen.',
-    description: 'Enables high-precision atmospheric pollution, indoor air quality, and hazardous gas detection research. Features an Arduino UNO controller reading live ambient temperature, relative humidity %, and air gas PPM concentrations, displaying metrics simultaneously on a backlit LCD1602 screen with audible buzzer threshold alarm.',
-    features: ['Real-time MQ-135 hazardous smoke, alcohol, and gas concentration sensing', 'Digital DHT11/22 calibrated ambient temperature & humidity telemetry', 'Parallel LCD1602 green-backlit multi-line display with I2C/direct pinout', 'Onboard active acoustic alarm buzzer for hazardous threshold alerts'],
-    whatsInBox: ['1x Calibrated Arduino UNO Controller Board', '1x MQ-135 Wide-Spectrum Gas/Smoke Sensor Module', '1x DHT11 Digital Temperature & Humidity Sensor', '1x LCD1602 Alphanumeric Display with I2C Interface', '1x Active Piezoelectric Buzzer & Mounting Board'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
-  },
-  {
-    id: 'mat-prod-144',
-    name: 'R307S Optical Fingerprint Reader Biometric Sensor Module (Item 144, Package C)',
-    category: 'sensors',
-    gradeLevel: 'Class 9-10',
-    price: 1400,
-    originalPrice: 1400,
-    rating: 4.9,
-    reviewsCount: 39,
-    stock: 40,
-    minStockAlert: 5,
-    sku: 'BALKI-ATL-C04-R307S',
-    warehouseLocation: 'Hyderabad Central Logistics Hub',
-    image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
-    shortDesc: 'All-in-one optical biometric fingerprint recognition sensor with onboard DSP image processing.',
-    description: 'Integrates optical fingerprint scanning, image processing, template generation, and fingerprint matching. Stores up to 1000 fingerprints with high security and UART serial communication.',
-    features: ['Optical fingerprint sensing with blue/green LED illumination', 'Stores and matches up to 1000 fingerprint templates', 'False Acceptance Rate (FAR) < 0.001%', 'UART serial interface compatible with Arduino, ESP32 and Raspberry Pi'],
-    whatsInBox: ['1x R307S Optical Fingerprint Sensor Module', '1x 6-Pin JST Connecting Wire Harness'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
-  },
-
-  // --- 4. ROBOTICS & ACTUATORS ('robotics-mechanics') ---
-  {
-    id: 'mat-prod-132',
-    name: '4-DOF Smartphone Web-Controlled Robotic Arm STEM Kit (Item 132, Package B)',
-    category: 'robotics-mechanics',
-    gradeLevel: 'Class 6-8',
-    price: 5869,
-    originalPrice: 5869,
-    rating: 4.96,
-    reviewsCount: 135,
-    stock: 55,
-    minStockAlert: 8,
-    sku: 'BALKI-ATL-B21-ROBARM',
-    warehouseLocation: 'Bengaluru Depot',
-    image: '/products/robotic_arm_mobile_control.jpg',
-    gallery: [
-      '/products/robotic_arm_mobile_control.jpg',
-      '/src/assets/images/robotic_arm_kit_1792086690563.jpg'
-    ],
-    shortDesc: 'Articulated 4-DOF laser-cut robotic arm with SG90 micro servos and real-time smartphone slider web dashboard.',
-    description: 'A hands-on mechanical and embedded robotics kit. Features an articulated laser-cut MDF chassis with 4x micro servos controlling Base rotation, Shoulder pitch, Elbow pitch, and Gripper claw clamp. Controlled wirelessly via smartphone web interface with Record & Play motion sequencing.',
-    features: ['4-Axis degree-of-freedom articulated arm with geared micro servos', 'Web-based smartphone slider control interface (Gripper, Elbow, Shoulder, Base)', 'Record & Play automated repeatable trajectory sequencing mode', 'Includes wooden mechanical links, fasteners, and Arduino/ESP servo driver board'],
-    whatsInBox: ['1x Precision Laser-Cut Arm Chassis Assembly Kit', '4x High-Torque SG90/MG90S Micro Servos', '1x Dedicated Wireless Servo Controller Board', '1x Gripper Assembly with Hardware Fasteners'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
-  },
-  {
-    id: 'mat-prod-127',
-    name: 'JK42HS48-1684-01 NEMA17 Stepper Motor with A4988 Driver (Item 127, Package B)',
-    category: 'robotics-mechanics',
-    gradeLevel: 'Class 9-10',
-    price: 1162,
-    originalPrice: 1162,
+    description: 'Standard distance measurement sensor for robotics obstacle avoidance and liquid level monitoring. Operates at 5V, emitting a 40kHz ultrasonic burst and measuring echo bounce latency.',
+    features: ['Measuring range: 2cm to 400cm', 'Accuracy: 3mm resolution', 'Operating voltage: 5V DC at 15mA', 'Trigger and Echo digital GPIO interface'],
+    whatsInBox: ['1x HC-SR04 Ultrasonic Sensor Module'],
+    stock: 350,
+    minStockAlert: 50,
     rating: 4.88,
-    reviewsCount: 82,
-    stock: 110,
-    minStockAlert: 15,
-    sku: 'BALKI-ATL-B16-NEMA17',
-    warehouseLocation: 'Bengaluru Depot',
-    image: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=80',
-    shortDesc: 'High-torque 4.4 kg-cm hybrid stepper motor with 1.8° step angle and A4988 microstepping driver board.',
-    description: 'The industry-standard precision actuator for 3D printers, CNC plotters, robotic arms, and linear gantry actuators. Comes paired with an Allegro A4988 microstepping driver shield with adjustable current limiting.',
-    features: ['Holding torque: 4.4 kg-cm (43 N-cm)', 'Step angle: 1.8 degrees (200 steps per revolution)', 'Rated current: 1.68A per phase', 'Includes A4988 driver module with aluminum heatsink'],
-    whatsInBox: ['1x JK42HS48 NEMA17 Stepper Motor with 1-meter cable', '1x A4988 Stepper Motor Driver Shield with Heatsink'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
+    reviewsCount: 220
   },
-  {
-    id: 'mat-prod-137',
-    name: 'Electric Vehicle (EV) Educational Technology Prototyping Kit (Item 137, Package B)',
-    category: 'robotics-mechanics',
-    gradeLevel: 'Class 9-10',
-    price: 17700,
-    originalPrice: 17700,
-    rating: 4.95,
-    reviewsCount: 42,
-    stock: 25,
-    minStockAlert: 3,
-    sku: 'BALKI-ATL-B26-EVKIT',
-    warehouseLocation: 'Bengaluru Depot',
-    image: '/products/ev_educational_prototyping_kit.png',
-    shortDesc: 'Complete educational EV workbench with BLDC/DC traction motor, motor controller, regenerative braking & battery telemetry.',
-    description: 'Built specifically for NEP 2020 vocational clean energy curricula. Students assemble a functional scale electric vehicle drive chassis, analyzing battery management systems (BMS), motor torque curves, and power consumption.',
-    features: ['High-torque traction motor with electronic speed controller (ESC)', 'Rechargeable high-current battery pack with BMS telemetry', 'Throttle pedal/potentiometer control with forward/reverse switching', 'Digital voltmeter and ammeter for live energy consumption analysis'],
-    whatsInBox: ['1x Heavy-Duty EV Scale Metal Drive Chassis', '1x High-Torque DC Traction Motor', '1x Dedicated Electronic Speed Controller', '1x Battery Pack & Balancing Charger', '1x Multi-Function Telemetry Display'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
-  },
-
-  // --- 5. 3D PRINTING & FABRICATION ('drone-3d') ---
-  {
-    id: 'mat-prod-148',
-    name: 'Creality K1C High-Speed 3D Printer (Item 148, Package D)',
-    category: 'drone-3d',
-    gradeLevel: 'All Grades',
-    price: 78174,
-    originalPrice: 78174,
-    rating: 4.97,
-    reviewsCount: 165,
-    stock: 22,
-    minStockAlert: 2,
-    sku: 'BALKI-ATL-D01-K1C',
-    warehouseLocation: 'Hyderabad Central Logistics Hub',
-    image: '/products/creality_k1c_3d_printer.png',
-    shortDesc: '600mm/s CoreXY enclosed 3D printer with AI camera, carbon-fiber reinforced printing, and auto bed-leveling.',
-    description: 'The champion 3D printer for modern ATL fabrication laboratories. Reaches maximum printing speeds of 600mm/s with 20,000mm/s² acceleration. Features an all-metal direct drive extruder, unicorn quick-swap nozzle, and chamber AI camera for automated spaghetti failure detection.',
-    features: ['Blazing print speed up to 600mm/s with 20,000mm/s² acceleration', 'Build volume: 220 x 220 x 250 mm in a fully enclosed heated chamber', 'Supports carbon-fiber reinforced filaments (PLA-CF, PETG-CF), ABS, TPU & PLA', 'Integrated AI Camera for real-time monitoring and automated time-lapse video generation', 'Hands-free auto bed-leveling with strain gauge sensor'],
-    whatsInBox: ['1x Creality K1C Fully Assembled 3D Printer', '1x 1kg Spool of Premium Hyper PLA Filament', '1x Toolset, Flush Cutters, Hex Keys & PEI Flexible Build Plate', '1x Power Cable & USB Drive with Slicing Software'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
-  },
-  {
-    id: 'mat-prod-143',
-    name: 'Meta Quest 3S VR Headset 128GB with Controllers (Item 143, Package C)',
-    category: 'drone-3d',
-    gradeLevel: 'Class 9-10',
-    price: 48675,
-    originalPrice: 48675,
-    rating: 4.96,
-    reviewsCount: 58,
-    stock: 18,
-    minStockAlert: 2,
-    sku: 'BALKI-ATL-C03-QUEST3S',
-    warehouseLocation: 'Hyderabad Central Logistics Hub',
-    image: '/products/meta_quest_3s_vr.png',
-    shortDesc: 'Standalone mixed reality VR headset with full-color passthrough and Touch Plus haptic controllers.',
-    description: 'Immerse school students in interactive 3D science simulations, architectural walkthroughs, and spatial geometry. Powered by the Snapdragon XR2 Gen 2 platform, delivering crisp visual fidelity without needing a high-end PC.',
-    features: ['High-resolution fast-switch LCD displays with full-color stereoscopic passthrough', 'Qualcomm Snapdragon XR2 Gen 2 processor with 128GB onboard storage', 'Precision inside-out spatial tracking (no external base stations needed)', 'Includes dual Touch Plus controllers with TruTouch haptic feedback'],
-    whatsInBox: ['1x Meta Quest 3S Headset with Standard Facial Interface', '2x Touch Plus Controllers with Wrist Lanyards', '1x Power Adapter & Charging Cable'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
-  },
-  {
-    id: 'mat-prod-134',
-    name: 'Balki Smart 4WD Autonomous Navigation & Obstacle Avoidance Kit (Item 134, Package B)',
-    category: 'robotics-mechanics',
-    gradeLevel: 'Class 9-10',
-    price: 4853,
-    originalPrice: 4853,
-    rating: 4.95,
-    reviewsCount: 78,
-    stock: 45,
-    minStockAlert: 6,
-    sku: 'BALKI-ATL-B23-AUTOROBOT',
-    warehouseLocation: 'Bengaluru Depot',
-    image: '/src/assets/images/robotics_automation_kit_1792018814223.jpg',
-    shortDesc: 'ESP32 programmable 4WD smart rover robot with ultrasonic obstacle avoidance, line tracking, and Wi-Fi telemetry.',
-    description: 'A modular autonomous ground robotics development platform. Students program PID trajectory stabilization, ultrasonic navigation, and obstacle avoidance maneuvers in C++ Arduino IDE or Python, controlling the robot via smartphone Wi-Fi app.',
-    features: ['Onboard ESP32 dual-core robotics controller with IMU balance sensor', 'Directly programmable via Arduino IDE with pre-tuned motor control algorithms', 'Smartphone Wi-Fi companion app for virtual telemetry & steering', 'Rechargeable Li-Ion battery pack with USB charging protection'],
-    whatsInBox: ['1x 4WD Aluminum Robot Chassis with High-Torque Geared Motors', '1x ESP32 Dual-Core Robotics Motherboard', '1x Ultrasonic Distance Radar & 8-Ch Line Follower Array', '1x Rechargeable Battery Pack with Charger'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
-  },
-
-  // --- 6. PHYSICS LAB & POWER SUPPLIES ('physics-lab') ---
-  {
-    id: 'mat-prod-87',
-    name: 'Wanptek WPS305H 30V/5A Variable Adjustable DC Power Supply (Item 87, Package A)',
-    category: 'physics-lab',
-    gradeLevel: 'All Grades',
-    price: 10545,
-    originalPrice: 10545,
-    rating: 4.94,
-    reviewsCount: 62,
-    stock: 35,
-    minStockAlert: 4,
-    sku: 'BALKI-ATL-A87-WANPTEK',
-    warehouseLocation: 'Hyderabad Central Logistics Hub',
-    image: '/products/wanptek_dc_power_supply.png',
-    shortDesc: 'High-precision 4-digit LED display benchtop variable switching DC regulated power supply (0–30V, 0–5A).',
-    description: 'An indispensable laboratory instrument for powering sensitive microcontrollers, testing motor stall currents, and verifying electronic circuit prototypes with short-circuit and over-voltage safety protection.',
-    features: ['Continuous adjustment from 0 to 30 Volts and 0 to 5 Amperes', 'High-accuracy 4-digit digital LED display for voltage, current, and wattage', 'Constant Voltage (CV) and Constant Current (CC) automatic switching', 'Short-circuit alarm with overload protection cutoff'],
-    whatsInBox: ['1x Wanptek WPS305H Benchtop DC Power Supply Unit', '1x Pair of Heavy-Duty Alligator Clip Output Cables', '1x 230V AC Mains Cord'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
-  },
-  {
-    id: 'mat-prod-85',
-    name: 'Active Single-Axis Solar Sun Tracking System STEM Kit (Item 85, Package A)',
-    category: 'physics-lab',
+  69: {
+    name: 'Sound Detection Sensor Module / Big Sound Microphone (ATL Items 69 & 78)',
+    sku: 'BALKI-ATL-A69-SOUND',
     gradeLevel: 'Class 6-8',
-    price: 1217,
-    originalPrice: 1217,
-    rating: 4.94,
-    reviewsCount: 71,
-    stock: 60,
-    minStockAlert: 8,
-    sku: 'BALKI-ATL-A85-SOLARTRACK',
+    mergedQuotationSNos: [69, 78],
+    shortDesc: 'Acoustic sound detection sensor module for Arduino clap-switches, noise monitors, and smart robotics.',
+    description: 'High-sensitivity condenser microphone module with LM393 comparator and digital threshold potentiometer. Represents both Quotation Item 69 (Big Sound microphone module) and Item 78 (Sound Sensor), which share identical hardware and ₹60.00 unit rate.',
+    features: ['Onboard sensitivity adjustment potentiometer', 'Digital threshold output compatible with Arduino & ESP32', 'Quotation S.No 69 & S.No 78 consolidated unit listing'],
+    stock: 120,
+    minStockAlert: 15,
+    rating: 4.85,
+    reviewsCount: 34
+  },
+  83: {
+    name: 'OM LABS Agri-Tech Arduino STEM Kit (ATL Item 83)',
+    sku: 'BALKI-ATL-A83-AGRITECH',
+    gradeLevel: 'Class 6-8',
+    warehouseLocation: 'Bengaluru Depot',
+    image: '/products/smart_irrigation_flatlay.webp',
+    gallery: [
+      '/products/smart_irrigation_flatlay.webp',
+      '/products/smart_irrigation_live.jpg',
+      '/products/smart_irrigation_schematic.webp'
+    ],
+    shortDesc: 'Smart agriculture Arduino STEM kit with soil moisture, rain drop, humidity, temperature, light, flame & gas sensors.',
+    description: 'Official Quotation Item 83 (Agri-Tech Kit). Brings precision smart agriculture and environmental sensing into school ATL labs with soil moisture, rain drop, humidity, temperature, light, flame, and gas detection experiments.',
+    features: ['Soil Moisture & Rain Drop detection modules', 'Ambient Temperature, Humidity & Light sensing', 'Flame & Gas environmental alarm modules', 'Official OM LABS Agri-Tech Arduino STEM Kit curriculum'],
+    whatsInBox: ['1x OM LABS Agri-Tech Arduino STEM Kit Assembly', 'Soil Moisture, Rain Drop, DHT, Light, Flame & Gas Sensor Modules', 'Connecting Leads & Experiment Manual'],
+    stock: 50,
+    minStockAlert: 6,
+    rating: 4.96,
+    reviewsCount: 68
+  },
+  84: {
+    name: 'OM LABS Water/Sanitation Arduino STEM Kit (ATL Item 84)',
+    sku: 'BALKI-ATL-A84-SANITATION',
+    gradeLevel: 'Class 6-8',
+    image: '/products/smart_dustbin_flatlay.jpg',
+    shortDesc: 'Water quality & sanitation Arduino STEM kit with pH, turbidity, TDS, water temperature, pump & flow modules.',
+    description: 'Official Quotation Item 84 (Water/Sanitation Kit). Equips students to monitor drinking water quality and automated sanitation workflows using pH, turbidity, TDS, water temperature, pump, and flow rate sensors.',
+    features: ['pH, Turbidity, and TDS water quality testing probes', 'Digital water temperature probe & flow measurement', 'Submersible pump automation integration', 'Official OM LABS Water/Sanitation Arduino STEM Kit'],
+    whatsInBox: ['1x OM LABS Water/Sanitation Arduino STEM Kit', 'pH, Turbidity, TDS, Temp, Pump & Flow Modules', 'Instruction & Wiring Guide'],
+    stock: 35,
+    minStockAlert: 5,
+    rating: 4.92,
+    reviewsCount: 46
+  },
+  85: {
+    name: 'Solar Energy Experiment Kit (ATL Item 85)',
+    sku: 'BALKI-ATL-A85-SOLARKIT',
+    gradeLevel: 'Class 6-8',
     warehouseLocation: 'Ambala Cantt Depot',
     image: '/products/solar_tracker_overhead.jpg',
     gallery: [
@@ -552,93 +272,361 @@ export const ATL_PRODUCTS: Product[] = [
       '/products/solar_tracker_rear.jpg',
       '/products/solar_tracker_side.jpg'
     ],
-    shortDesc: 'Motorized dual-LDR active solar sun tracker with photovoltaic panel, BO gear motor & comparator board.',
-    description: 'Teaches students active renewable energy harvesting, photoelectric conversion, and automated analog tracking algorithms. Employs two black-shrouded LDR light sensors to detect light differential, driving a high-torque BO motor to pivot the solar panel perpendicular to sunlight for peak power generation.',
-    features: ['Dual light-dependent resistor (LDR) differential light sensing', 'High-torque yellow BO geared motor on precision tilt swivel axis', 'High-efficiency monocrystalline solar panel module with continuous voltage output', 'Dedicated analog comparator motor driver control board with dual 9V power'],
-    whatsInBox: ['1x Articulated Laser-Cut Yellow Base & Tilt Swivel Assembly', '1x Monocrystalline Solar Panel Module', '1x BO Geared Motor with Drive Coupling', '2x Shrouded LDR Light Sensors & Driver PCB', '2x 9V Hi-Watt Heavy Duty Batteries with Snap Clips'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
+    shortDesc: 'Hands-on Solar Energy Experiment Kit with PV panel, multimeter, load cells & angle calibration apparatus.',
+    description: 'Official Quotation Item 85 (Solar Energy Experiment Kit). Teaches renewable photovoltaic energy harvesting, tilt-angle irradiance calibration, and electrical load measurement using a PV panel, multimeter, and load apparatus.',
+    features: ['Photovoltaic (PV) solar panel experimental rig', 'Digital multimeter & variable load test circuits', 'Solar tilt angle calibration stand for peak irradiance study', 'Compliant with Package A Item 85 specification'],
+    whatsInBox: ['1x Photovoltaic Solar Panel Module', '1x Digital Multimeter & Load Test Assembly', '1x Angle Calibration Stand & Leads'],
+    stock: 60,
+    minStockAlert: 8,
+    rating: 4.94,
+    reviewsCount: 71
   },
-
-  // --- 7. BIOLOGY, AGRITECH & WATER STEM ('biology-anatomy') ---
-  {
-    id: 'mat-prod-111',
-    name: 'OM LABS Bio-Tech Arduino STEM Kit (Item 111, Package A)',
-    category: 'biology-anatomy',
-    gradeLevel: 'Class 9-10',
-    price: 8288,
-    originalPrice: 8288,
-    rating: 4.96,
-    reviewsCount: 54,
-    stock: 30,
+  87: {
+    name: 'Wanptek WPS305H 30V/5A Variable Adjustable DC Power Supply (ATL Item 87)',
+    sku: 'BALKI-ATL-A87-WANPTEK',
+    gradeLevel: 'All Grades',
+    image: '/products/wanptek_dc_power_supply.png',
+    shortDesc: 'High-precision 4-digit LED display benchtop variable switching DC regulated power supply (0–30V, 0–5A).',
+    description: 'Laboratory benchtop DC regulated power supply for powering microcontrollers, testing motor currents, and verifying electronic prototypes with short-circuit and overload protection.',
+    features: ['Continuous adjustment from 0 to 30 Volts and 0 to 5 Amperes', '4-digit LED display for voltage, current, and wattage', 'Constant Voltage (CV) and Constant Current (CC) switching', 'Short-circuit alarm with overload protection cutoff'],
+    whatsInBox: ['1x Wanptek WPS305H Benchtop DC Power Supply Unit', '1x Pair of Output Test Leads', '1x AC Mains Cord'],
+    stock: 35,
     minStockAlert: 4,
+    rating: 4.94,
+    reviewsCount: 62
+  },
+  107: {
+    name: 'PMS7003 Sensor Module PM2.5 Air Particle Dust Sensor (ATL Item 107)',
+    sku: 'BALKI-ATL-A107-PMS7003',
+    gradeLevel: 'Class 9-10',
+    image: '/products/environmental_station_lcd.jpg',
+    shortDesc: 'Digital laser scattering PM2.5 / PM10 airborne particulate matter & dust concentration sensor with cable.',
+    description: 'Official Quotation Item 107 (PMS7003 Sensor Module PM2.5 Air, Particle Dust Sensor with connecting cable). Uses laser scattering principles to deliver real-time suspended particulate concentration measurements across 0.3µm to 10µm particle sizes.',
+    features: ['High-precision laser scattering PM1.0, PM2.5 & PM10 particulate sensing', 'Includes connecting cable for Arduino, ESP32 & Raspberry Pi UART interface', 'Ultra-thin metallic shielding housing reducing electromagnetic interference'],
+    whatsInBox: ['1x PMS7003 PM2.5 Laser Dust Sensor Module', '1x Connecting Interface Cable & Breakout Adapter'],
+    stock: 45,
+    minStockAlert: 6,
+    rating: 4.95,
+    reviewsCount: 52
+  },
+  111: {
+    name: 'OM LABS Bio-Tech Arduino STEM Kit (ATL Item 111)',
     sku: 'BALKI-ATL-A111-BIOTECH',
+    gradeLevel: 'Class 9-10',
     warehouseLocation: 'Bengaluru Depot',
     image: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=800&q=80',
     shortDesc: 'Human physiology biometrics kit with EMG muscle sensor, SpO2 blood oxygen, heart pulse, temp & pH probes.',
-    description: 'Bridges life sciences and embedded electronics. Students measure real bio-potentials (electromyography muscle flex signals), pulse oximetry, galvanic skin response, and body temperature on an Arduino telemetry dashboard.',
-    features: ['Medical-grade electromyography (EMG) muscle sensor with surface electrodes', 'MAX30102 / MAX30100 Pulse Oximeter and Heart-Rate sensor', 'Digital clinical temperature probe and precision pH electrode', 'Pre-built graphical telemetry monitor for classroom demonstration'],
-    whatsInBox: ['1x Arduino UNO Compatible Controller with Shield', '1x EMG Muscle Sensor with 3x Reusable Gel Electrodes', '1x Pulse Oximeter SpO2 Sensor', '1x Precision pH Electrode & Calibration Buffers'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
+    description: 'Bridges life sciences and embedded electronics. Students measure bio-potentials (EMG muscle flex signals), pulse oximetry, temperature, and pH telemetry.',
+    features: ['EMG muscle sensor with surface electrodes', 'Pulse Oximeter (SpO2) and Heart-Rate sensing', 'Digital clinical temperature & pH measurement modules', 'Compatible with Arduino telemetry classroom dashboards'],
+    whatsInBox: ['1x OM LABS Bio-Tech Arduino STEM Kit', 'EMG, Pulse Rate, SpO2, Temperature & pH Modules'],
+    stock: 30,
+    minStockAlert: 4,
+    rating: 4.96,
+    reviewsCount: 54
   },
-  {
-    id: 'mat-prod-84',
-    name: 'Smart Touchless Ultrasonic Dustbin & Sanitation STEM Kit (Item 84, Package A)',
-    category: 'biology-anatomy',
+  125: {
+    name: 'Water Solenoid Valve (ATL Item 125 — Price Confirmation Required)',
+    sku: 'BALKI-ATL-B14-VALVE',
     gradeLevel: 'Class 6-8',
-    price: 6592,
-    originalPrice: 6592,
-    rating: 4.92,
-    reviewsCount: 46,
+    warehouseLocation: 'Bengaluru Depot',
+    priceRequiresConfirmation: true,
+    priceConfirmationReason: 'Quotation row 125 lists "Water Solenoid Valve" but carries the model description and unit rate (₹252.50) of YF-S201 Water Flow Sensor (Item 77). Exact solenoid valve specification and standalone unit price require confirmation.',
+    shortDesc: 'Electrically actuated water control valve (ATL Item 125). Standalone model & unit price require confirmation.',
+    description: 'Listed as Item 125 in Package B ("Water Solenoid Valve"). Because the source quotation duplicates the YF-S201 Water Flow Sensor model and rate (₹252.50) in row 125, standalone pricing is flagged for institutional confirmation rather than estimated.',
+    features: ['Official ATL Package B Item 125 entry', 'Quotation mismatch flagged: requires solenoid valve model & price confirmation', 'Available via School Enquiry / PO Desk'],
+    stock: 20,
+    minStockAlert: 4,
+    rating: 4.8,
+    reviewsCount: 14
+  },
+  127: {
+    name: 'JK42HS48-1684-01 NEMA17 Stepper Motor with A4988 Driver (ATL Items 127 & 128)',
+    sku: 'BALKI-ATL-B16-NEMA17',
+    gradeLevel: 'Class 9-10',
+    warehouseLocation: 'Bengaluru Depot',
+    mergedQuotationSNos: [127, 128],
+    image: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=80',
+    shortDesc: 'High-torque 4.4 kg-cm NEMA17 hybrid stepper motor (round shaft) paired with A4988 stepper driver board.',
+    description: 'Precision actuator for 3D printers, CNC plotters, and robotic arms. Consolidates identical Quotation Items 127 & 128 (JK42HS48-1684-01 NEMA17 4.4 kg-cm Stepper Motor with A4988 driver, ₹985.00 excl. GST).',
+    features: ['Holding torque: 4.4 kg-cm (JK42HS48-1684-01, Round Shaft)', '1.8° step angle (200 steps per revolution)', 'Includes A4988 Stepper Motor Driver board', 'Quotation S.No 127 & S.No 128 consolidated unit listing'],
+    whatsInBox: ['1x JK42HS48-1684-01 NEMA17 Stepper Motor', '1x A4988 Stepper Motor Driver Module'],
+    stock: 110,
+    minStockAlert: 15,
+    rating: 4.88,
+    reviewsCount: 82
+  },
+  132: {
+    name: 'WitBlox AI Artificial Intelligence Robotic Science Kit (ATL Item 132)',
+    sku: 'BALKI-ATL-B21-WITBLOX',
+    gradeLevel: 'Class 6-8',
+    warehouseLocation: 'Bengaluru Depot',
+    image: '/products/robotic_arm_mobile_control.jpg',
+    shortDesc: 'WitBlox 174-part interlocking modular AI & robotics science kit for 101+ hands-on student engineering projects.',
+    description: 'Official Quotation Item 132 (Robotics DIY Kit — WitBlox AI Artificial Intelligence Robotic Science Kit, 174 Parts, 101+ Projects). Empowers students aged 8+ to build robots, automated machines, and sensor logic without complex soldering.',
+    features: ['174 Interlocking electronic & mechanical parts for 101+ projects', 'Snap-fit modular logic blocks for rapid robotics prototyping', 'Supports AI vision, autonomous obstacle sensing & smart automation builds'],
+    whatsInBox: ['1x WitBlox AI Robotic Science Kit (174 Parts)', '1x Power, Logic & Sensor Blox Modules', '1x Project Guide Book'],
+    stock: 55,
+    minStockAlert: 8,
+    rating: 4.96,
+    reviewsCount: 135
+  },
+  134: {
+    name: 'Balki Smart 4WD Autonomous Navigation & Obstacle Avoidance Kit (ATL Item 134)',
+    sku: 'BALKI-ATL-B23-AUTOROBOT',
+    gradeLevel: 'Class 9-10',
+    warehouseLocation: 'Bengaluru Depot',
+    image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80',
+    shortDesc: 'ESP32 programmable 4WD smart rover robot with ultrasonic obstacle avoidance, sensors & motor drivers.',
+    description: 'Modular autonomous ground robotics development platform built for ATL competitions and RoboCup challenges. Students program PID control, ultrasonic navigation, and obstacle avoidance in Arduino C++ or MicroPython.',
+    features: ['Onboard ESP32 dual-core robotics controller', 'High-torque 4WD chassis with precision motor drivers', 'Ultrasonic obstacle detection & telemetry control'],
+    whatsInBox: ['1x 4WD Smart Robot Chassis with Geared Motors', '1x ESP32 Robotics Controller & Motor Driver', '1x Ultrasonic Sensor & Wiring Harness'],
+    stock: 45,
+    minStockAlert: 6,
+    rating: 4.95,
+    reviewsCount: 78
+  },
+  137: {
+    name: 'EV Educational Prototype Kit (ATL Item 137)',
+    sku: 'BALKI-ATL-B26-EVKIT',
+    gradeLevel: 'Class 9-10',
+    warehouseLocation: 'Bengaluru Depot',
+    image: '/products/ev_educational_prototyping_kit.png',
+    shortDesc: 'Educational Electric Vehicle (EV) workbench with DC motor, controller, battery pack & metal chassis.',
+    description: 'Built for NEP 2020 clean mobility & EV curricula. Students assemble and test a functional electric vehicle drivetrain, studying motor controller torque curves and battery power delivery.',
+    features: ['High-torque DC traction motor & dedicated motor controller', 'Rechargeable battery pack & heavy-duty EV chassis', 'Hands-on electric mobility & power electronics experiments'],
+    whatsInBox: ['1x EV Scale Drive Chassis', '1x DC Traction Motor & Controller', '1x Battery Pack & Charger'],
+    stock: 25,
+    minStockAlert: 3,
+    rating: 4.95,
+    reviewsCount: 42
+  },
+  141: {
+    name: 'Raspberry Pi 5 Model 8GB RAM Single Board Computer (ATL Item 141)',
+    sku: 'BALKI-ATL-C01-RPI5-8GB',
+    gradeLevel: 'Class 11-12',
+    image: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=800&q=80',
+    shortDesc: '64-bit quad-core Arm Cortex-A76 processor @ 2.4GHz with 8GB LPDDR4X SDRAM and dual 4Kp60 display output.',
+    description: 'Desktop-class single board computer for advanced edge AI, Linux computing, and OpenCV computer vision labs. Features 2.4GHz quad-core Cortex-A76 CPU, PCIe 2.0, and dual 4Kp60 micro-HDMI outputs.',
+    features: ['2.4GHz quad-core 64-bit Arm Cortex-A76 CPU', '8GB LPDDR4X-4267 SDRAM', 'Dual 4Kp60 micro-HDMI display outputs with HDR', 'PCIe 2.0 interface for high-speed expansion'],
+    whatsInBox: ['1x Raspberry Pi 5 Model 8GB RAM Board'],
     stock: 35,
     minStockAlert: 5,
-    sku: 'BALKI-ATL-A84-DUSTBIN',
-    warehouseLocation: 'Hyderabad Central Logistics Hub',
-    image: '/products/smart_dustbin_flatlay.jpg',
-    gallery: [
-      '/products/smart_dustbin_flatlay.jpg',
-      '/src/assets/images/smart_dustbin_kit_1792086690761.jpg'
-    ],
-    shortDesc: 'Automated hands-free smart waste bin with ultrasonic sonar distance sensing, micro servo lid & Arduino UNO.',
-    description: 'Empowers students to build smart city sanitation and touchless hygiene devices. When a hand or waste approaches within 20cm, the HC-SR04 ultrasonic sensor triggers the high-torque SG90 micro servo to lift the hinged bin lid automatically, closing it seamlessly after disposal.',
-    features: ['Touchless automated lid opening powered by SG90 micro servo motor', 'HC-SR04 Ultrasonic Sonar rangefinder with dual transducer eyes', 'Arduino UNO programmable controller with customizable distance thresholds', 'Complete with 9V battery harness, toggle switch, and desktop yellow bin'],
-    whatsInBox: ['1x Bright Yellow Cylindrical Desktop Waste Bin with Hinged Flap Lid', '1x Arduino UNO Microcontroller Board with USB Cable', '1x HC-SR04 Ultrasonic Distance Sensor Module', '1x Micro Servo Motor (SG90 with horns & linkage arm)', '1x 9V Heavy Duty Battery, Snap Connector & Power Switch'],
-    nepAligned: true,
-    atlCertified: true,
-    warrantyMonths: 12
+    rating: 4.98,
+    reviewsCount: 76
   },
-  {
-    id: 'mat-prod-83',
-    name: 'Smart Plant Irrigation & Agri-Tech Arduino STEM Kit (Item 83, Package A)',
-    category: 'biology-anatomy',
-    gradeLevel: 'Class 6-8',
-    price: 3406,
-    originalPrice: 3406,
+  143: {
+    name: 'Meta Quest 3S VR Headset 128GB with Controllers (ATL Item 143)',
+    sku: 'BALKI-ATL-C03-QUEST3S',
+    gradeLevel: 'Class 9-10',
+    image: '/products/meta_quest_3s_vr.png',
+    shortDesc: 'Standalone mixed reality AR/VR headset (128GB) with Touch Plus controllers for Unity & Unreal Engine labs.',
+    description: 'Immerse students in interactive 3D STEM simulations, spatial geometry, and ARCore/Unity development using the Snapdragon XR2 Gen 2 standalone headset.',
+    features: ['Full-color stereoscopic mixed-reality passthrough', 'Snapdragon XR2 Gen 2 processor with 128GB storage', 'Includes dual Touch Plus controllers', 'Compatible with Unity, Unreal Engine & WebXR'],
+    whatsInBox: ['1x Meta Quest 3S 128GB Headset', '2x Touch Plus Controllers', '1x Power Adapter & Charging Cable'],
+    stock: 18,
+    minStockAlert: 2,
     rating: 4.96,
-    reviewsCount: 68,
-    stock: 50,
-    minStockAlert: 6,
-    sku: 'BALKI-ATL-A83-IRRIGATE',
-    warehouseLocation: 'Bengaluru Depot',
-    image: '/products/smart_irrigation_flatlay.webp',
-    gallery: [
-      '/products/smart_irrigation_flatlay.webp',
-      '/products/smart_irrigation_live.jpg',
-      '/products/smart_irrigation_schematic.webp'
+    reviewsCount: 58
+  },
+  144: {
+    name: 'R307S Optical Fingerprint Reader Sensor Module (ATL Item 144)',
+    sku: 'BALKI-ATL-C04-R307S',
+    gradeLevel: 'Class 9-10',
+    image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
+    shortDesc: 'Optical biometric fingerprint recognition sensor with onboard DSP processing and UART serial interface.',
+    description: 'Integrates optical fingerprint scanning, template storage (up to 1000 prints), and matching over UART serial for Arduino, ESP32, and Raspberry Pi attendance and security projects.',
+    features: ['Stores up to 1000 fingerprint templates', 'UART serial interface compatible with Arduino & Raspberry Pi', 'High-accuracy optical DSP recognition'],
+    whatsInBox: ['1x R307S Optical Fingerprint Sensor Module', '1x JST Connecting Harness'],
+    stock: 40,
+    minStockAlert: 5,
+    rating: 4.9,
+    reviewsCount: 39
+  },
+  147: {
+    name: 'Official Arduino Tiny Machine Learning Kit AKX00028 Starter Bundle (ATL Item 147)',
+    sku: 'BALKI-ATL-C07-TINYML',
+    gradeLevel: 'Class 9-10',
+    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
+    shortDesc: 'Official TinyML kit with Arduino Nano 33 BLE Sense, OV7675 camera module & custom carrier shield.',
+    description: 'Developed with Harvard and TensorFlow to let students train deep neural network models and run inference directly on the nRF52840 Cortex-M4 microcontroller.',
+    features: ['Arduino Nano 33 BLE Sense with 9-axis IMU, mic & gesture sensors', 'OV7675 Camera module + custom TinyML shield', 'Compatible with Edge Impulse & TensorFlow Lite Micro'],
+    whatsInBox: ['1x Arduino Nano 33 BLE Sense', '1x OV7675 Camera Module', '1x Custom Carrier Shield & USB Cable'],
+    stock: 28,
+    minStockAlert: 4,
+    rating: 4.92,
+    reviewsCount: 48
+  },
+  148: {
+    name: 'Creality K1C High-Speed CoreXY 3D Printer (ATL Item 148)',
+    sku: 'BALKI-ATL-D01-K1C',
+    gradeLevel: 'All Grades',
+    image: '/products/creality_k1c_3d_printer.png',
+    shortDesc: '600mm/s CoreXY enclosed 3D printer with AI camera, carbon-fiber filament capability & auto bed-leveling.',
+    description: 'High-speed CoreXY enclosed 3D printer built for ATL rapid prototyping laboratories. Prints up to 600mm/s with an all-metal direct drive extruder, hardened nozzle for carbon-fiber filaments, and built-in AI monitoring camera.',
+    features: ['Print speed up to 600mm/s (20,000mm/s² acceleration)', 'Enclosed 220 x 220 x 250 mm chamber', 'Supports PLA, PETG, ABS, TPU & Carbon-Fiber filaments', 'Integrated AI camera & hands-free auto bed-leveling'],
+    whatsInBox: ['1x Creality K1C 3D Printer', '1x Starter Filament & Toolset', '1x PEI Build Plate & Power Cord'],
+    stock: 22,
+    minStockAlert: 2,
+    rating: 4.97,
+    reviewsCount: 165
+  },
+  166: {
+    name: 'Mini Hacksaw Spare Blades Set (ATL Item 166 — Price Confirmation Required)',
+    sku: 'BALKI-ATL-D19-MINIBLADES',
+    gradeLevel: 'All Grades',
+    priceRequiresConfirmation: true,
+    priceConfirmationReason: 'Listed at ₹0.00 in Quotation Item 166 ("Included with Mini Hacksaw Frame — 10 spare blades" under Item 165 BUKU Mini 6" Hacksaw Frame). Standalone spare blade pack price requires confirmation.',
+    shortDesc: '10-piece spare blades included with BUKU Mini 6" Hacksaw Frame (Item 165). Standalone unit price requires confirmation.',
+    description: 'Quotation Item 166 specifies 10 spare Mini Hacksaw blades bundled at ₹0.00 with Item 165 (BUKU Mini 6-inch Hacksaw Frame + 10pcs Spare Blades at ₹226.25 excl. GST). Contact our procurement desk to confirm standalone blade pricing if needed separately.',
+    features: ['Bundled at ₹0.00 with Item 165 (BUKU Mini 6" Hacksaw Frame)', 'Standalone pricing not specified in quotation', 'Request quote for bulk spare blade packs'],
+    stock: 30,
+    minStockAlert: 5,
+    rating: 4.7,
+    reviewsCount: 10
+  }
+};
+
+function selectImageForLineItem(item: ATLLineItem): string {
+  const n = `${item.atlItemName} ${item.offeredMakeModel}`.toLowerCase();
+  if (n.includes('arduino uno')) return '/products/arduino_uno_r4_minima.png';
+  if (n.includes('3d printer') || n.includes('creality')) return '/products/creality_k1c_3d_printer.png';
+  if (n.includes('power supply') || n.includes('ups') || n.includes('buck module')) return '/products/wanptek_dc_power_supply.png';
+  if (n.includes('solar')) return '/products/solar_tracker_overhead.jpg';
+  if (n.includes('vr headset') || n.includes('quest')) return '/products/meta_quest_3s_vr.png';
+  if (n.includes('ev ') || n.includes('electric vehicle')) return '/products/ev_educational_prototyping_kit.png';
+  if (n.includes('soil') || n.includes('agri') || n.includes('water pump')) return '/products/smart_irrigation_flatlay.webp';
+  if (n.includes('pms7003') || n.includes('air quality') || n.includes('mq')) return '/products/environmental_station_lcd.jpg';
+
+  switch (item.category) {
+    case 'microcontrollers':
+      return 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80';
+    case 'sensors':
+      return 'https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=800&q=80';
+    case 'robotics-mechanics':
+      return 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80';
+    case 'drone-3d':
+      return 'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=800&q=80';
+    case 'biology-anatomy':
+      return 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=800&q=80';
+    case 'physics-lab':
+    default:
+      return 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=800&q=80';
+  }
+}
+
+function inferGradeLevel(item: ATLLineItem): GradeLevel {
+  if (item.packageCode === 'C') return 'Class 9-10';
+  if (item.unitRate >= 10000) return 'All Grades';
+  if (item.category === 'microcontrollers') return 'Class 6-8';
+  if (item.category === 'robotics-mechanics') return 'Class 6-8';
+  if (item.category === 'drone-3d') return 'All Grades';
+  return 'All Grades';
+}
+
+function buildDisplayName(item: ATLLineItem, override?: CuratedProductOverride): string {
+  if (override?.name) return override.name;
+  const genericModels = new Set([
+    'assorted resistor kit (600 pcs)',
+    'assorted capacitor kit',
+    'large buzzer',
+    'hook-up wire 400m red+black',
+    'diode/transistor assortment kit',
+    'assorted switch kit (100 pcs)',
+    'force sensitive resistor',
+    '10000mah power bank',
+    'flame sensor module',
+    'turbidity sensor with module',
+    'sd card reading writing module for arduino',
+    'micro sd card reader module',
+    'long nose pliers 4.5"',
+    'external straight pliers 4.5"',
+    '6-pc non-magnetic tweezer set',
+    'filament storage box with humidity seals'
+  ]);
+  const modelClean = item.offeredMakeModel.trim();
+  const base = genericModels.has(modelClean.toLowerCase())
+    ? `${item.atlItemName} – ${modelClean}`
+    : modelClean;
+  return `${base} (ATL Item ${item.sNo})`;
+}
+
+function buildIndividualQuotationProduct(item: ATLLineItem): Product {
+  const override = CURATED_LINE_ITEM_OVERRIDES[item.sNo];
+  const requiresConfirm = Boolean(override?.priceRequiresConfirmation) || item.unitRate <= 0;
+  const basePrice = requiresConfirm ? 0 : roundPaise(item.unitRate);
+  const gstAmount = requiresConfirm ? 0 : roundPaise(basePrice * 0.18);
+  const inclGstPrice = requiresConfirm ? 0 : roundPaise(basePrice * 1.18);
+
+  const pkgTitleMap: Record<ATLLineItem['packageCode'], string> = {
+    A: 'Package A (Electronics & IoT)',
+    B: 'Package B (Robotics & Automation)',
+    C: 'Package C (AI/ML & Computer Vision)',
+    D: 'Package D (3D Printing & Prototyping)'
+  };
+
+  const defaultSku = `BALKI-ATL-${item.packageCode}${String(item.sNo).padStart(3, '0')}`;
+  const displayName = buildDisplayName(item, override);
+  const image = override?.image || selectImageForLineItem(item);
+
+  return {
+    id: `mat-prod-${item.sNo}`,
+    name: displayName,
+    category: item.category,
+    gradeLevel: override?.gradeLevel || inferGradeLevel(item),
+    price: inclGstPrice,
+    originalPrice: inclGstPrice,
+    itemKind: 'product',
+    basePriceExclGst: basePrice,
+    gstRate: 18,
+    gstAmount,
+    priceRequiresConfirmation: requiresConfirm,
+    priceConfirmationReason: override?.priceConfirmationReason,
+    packageCode: item.packageCode,
+    quotationNo: `BT/ATL/2026-27/${item.packageCode}-001`,
+    quotationSNo: item.sNo,
+    mergedQuotationSNos: override?.mergedQuotationSNos,
+    offeredMakeModel: item.offeredMakeModel,
+    componentType: item.type,
+    rating: override?.rating ?? 4.88,
+    reviewsCount: override?.reviewsCount ?? Math.max(12, (item.sNo * 7) % 65 + 14),
+    stock: override?.stock ?? Math.max(25, item.qty * 3),
+    minStockAlert: override?.minStockAlert ?? 5,
+    sku: override?.sku || defaultSku,
+    warehouseLocation:
+      override?.warehouseLocation ||
+      (item.packageCode === 'B' ? 'Bengaluru Depot' : 'Hyderabad Central Logistics Hub'),
+    image,
+    gallery: override?.gallery || [image],
+    shortDesc:
+      override?.shortDesc ||
+      `${item.atlItemName}: ${item.offeredMakeModel} (${item.type} · ${pkgTitleMap[item.packageCode]}).`,
+    description:
+      override?.description ||
+      `Genuine AIM ATL Guidelines (2026) standalone unit listed under ${pkgTitleMap[item.packageCode]} (S.No ${item.sNo}, Requirement: "${item.atlItemName}"). Offered Make/Model: ${item.offeredMakeModel}. Quotation Base Rate: ₹${basePrice.toLocaleString('en-IN', { minimumFractionDigits: 2 })} (Excl. 18% GST) | Price Incl. 18% GST: ₹${inclGstPrice.toLocaleString('en-IN', { minimumFractionDigits: 2 })}.`,
+    features: override?.features || [
+      `ATL Requirement: ${item.atlItemName} (Quotation S.No ${item.sNo})`,
+      `Offered Make & Model: ${item.offeredMakeModel}`,
+      `Classification: ${item.type} · Included in ${pkgTitleMap[item.packageCode]}`,
+      requiresConfirm
+        ? 'Standalone unit price requires procurement desk confirmation'
+        : `Quotation Base Rate: ₹${basePrice.toLocaleString('en-IN', { minimumFractionDigits: 2 })} Excl. GST (₹${inclGstPrice.toLocaleString('en-IN', { minimumFractionDigits: 2 })} Incl. 18% GST)`
     ],
-    shortDesc: 'Automated plant watering system with soil moisture sensor, 5V relay, submersible water pump & 18650 Li-ion battery.',
-    description: 'Brings precision smart agriculture and IoT environmental science into school ATL labs. The corrosion-resistant soil moisture probe monitors soil hydration levels in real time. When moisture drops below calibrated thresholds, the Arduino triggers a 5V Songle relay to pump water from a reservoir directly to the plant root zone through clear vinyl tubing.',
-    features: ['Dual-prong soil moisture probe with LM393 sensitivity comparator module', '5V Songle relay isolation module safely controlling the DC pump', 'Submersible miniature 5V DC water pump with transparent vinyl tubing', 'Rechargeable dual 3.7V 18650 Li-ion battery pack with slot holder & DC jack', 'Complete step-by-step circuit wiring diagram and Arduino code provided'],
-    whatsInBox: ['1x Arduino UNO Development Board with USB Cable', '1x Soil Moisture Sensor Probe & LM393 Comparator Board', '1x 5V Relay Module (Songle SRD)', '1x Miniature Submersible Water Pump with Clear Tubing', '1x Dual 18650 Li-ion Battery Holder with 2x 3.7V Batteries', '1x Barrel DC Jack & Jumper Wire Bundle'],
+    whatsInBox: override?.whatsInBox || [
+      `1x ${item.offeredMakeModel}`,
+      'Official Balki Quality Check & ATL Compliance Tag'
+    ],
     nepAligned: true,
     atlCertified: true,
-    warrantyMonths: 12
-  },
+    warrantyMonths: item.type === 'Non-Consumable' ? 12 : 6
+  };
+}
 
-  // --- 8. GRADE-PROGRESSIVE FOUNDATIONAL STEM KITS ('grade-kits') ---
+const QUOTATION_INDIVIDUAL_PRODUCTS: Product[] = ALL_ATL_LINE_ITEMS
+  .filter((item) => !SKIPPED_DUPLICATE_SNOS.has(item.sNo))
+  .map(buildIndividualQuotationProduct);
+
+// Existing verified standalone STEM & Science Lab Kits
+const STANDALONE_VERIFIED_KITS: Product[] = [
   {
     id: 'kit-j-01',
     name: 'Junior Tinkerer: Snap-Circuit & Magnetic Electronics Discovery Kit',
@@ -646,6 +634,11 @@ export const ATL_PRODUCTS: Product[] = [
     gradeLevel: 'Class 3-5',
     price: 3299,
     originalPrice: 3299,
+    itemKind: 'product',
+    basePriceExclGst: roundPaise(3299 / 1.18),
+    gstRate: 18,
+    gstAmount: roundPaise(3299 - 3299 / 1.18),
+    componentType: 'Non-Consumable',
     rating: 4.95,
     reviewsCount: 84,
     stock: 45,
@@ -654,8 +647,8 @@ export const ATL_PRODUCTS: Product[] = [
     warehouseLocation: 'Hyderabad Central Logistics Hub',
     image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80',
     shortDesc: 'Tool-free modular magnetic snaps for elementary students to explore lights, switches, buzzers, and motor circuits safely.',
-    description: 'Designed for NEP 2020 experiential foundational science in primary grades. Children connect magnetic conductive blocks to build over 50 projects including police sirens, flying saucer propellers, and light-sensitive night lamps with no soldering or exposed wires.',
-    features: ['100% Shock-proof magnetic clip-and-lock modular components', 'Build over 50 interactive circuit experiments with pictorial visual guides', 'Includes colorful LEDs, touch switches, light sensor, and propeller fan', 'Runs on 2x AA batteries with built-in auto short-circuit protection'],
+    description: 'Designed for NEP 2020 experiential foundational science in primary grades. Children connect magnetic conductive blocks to build over 50 projects including sirens, fan propellers, and light-sensitive lamps without soldering.',
+    features: ['100% Shock-proof magnetic clip-and-lock modular components', 'Build over 50 interactive circuit experiments with pictorial guides', 'Includes colorful LEDs, touch switches, light sensor, and propeller fan', 'Runs on 2x AA batteries with built-in short-circuit protection'],
     whatsInBox: ['1x Magnetic Baseboard Grid', '30x Snap-Together Circuit Modules', '1x Illustrated 64-Page Full Color Experiment Guide', '2x AA Safety Battery Enclosure'],
     nepAligned: true,
     atlCertified: true,
@@ -668,6 +661,11 @@ export const ATL_PRODUCTS: Product[] = [
     gradeLevel: 'Class 3-5',
     price: 2499,
     originalPrice: 2499,
+    itemKind: 'product',
+    basePriceExclGst: roundPaise(2499 / 1.18),
+    gstRate: 18,
+    gstAmount: roundPaise(2499 - 2499 / 1.18),
+    componentType: 'Non-Consumable',
     rating: 4.91,
     reviewsCount: 62,
     stock: 40,
@@ -676,15 +674,13 @@ export const ATL_PRODUCTS: Product[] = [
     warehouseLocation: 'Bengaluru Depot',
     image: 'https://images.unsplash.com/photo-1508873696983-2df5293cb39f?auto=format&fit=crop&w=800&q=80',
     shortDesc: 'Hands-on solar turbine and mini wind generator kit demonstrating clean energy conversion and storage.',
-    description: 'Inspires early climate science and clean engineering. Young tinkerers build functional solar cars, revolving wind turbines, and hydro-wheel power stations while observing voltage generation on an integrated LED voltmeter meter.',
+    description: 'Inspires early climate science and clean engineering. Young tinkerers build functional solar cars, revolving wind turbines, and hydro-wheel stations while observing voltage generation.',
     features: ['Assemble 6 distinct working clean-energy models', 'Photovoltaic silicon solar cell + micro-generator wind turbine blade', 'Visual LED meter showing real-time green energy generation', 'Durable non-toxic ABS interlocking modular mechanical pieces'],
     whatsInBox: ['1x High-Efficiency Micro Solar Cell', '1x Aerodynamic Wind Turbine with Generator Hub', '1x Solar Rover Chassis & Wheels', '1x Multimeter Test Cable'],
     nepAligned: true,
     atlCertified: true,
     warrantyMonths: 12
   },
-
-  // --- 9. CHEMISTRY & MATERIAL SCIENCE ('chemistry-lab') ---
   {
     id: 'kit-chem-01',
     name: 'Advanced Chemistry Glassware & Organic Synthesis Workstation Set',
@@ -692,6 +688,11 @@ export const ATL_PRODUCTS: Product[] = [
     gradeLevel: 'Class 9-10',
     price: 11499,
     originalPrice: 11499,
+    itemKind: 'product',
+    basePriceExclGst: roundPaise(11499 / 1.18),
+    gstRate: 18,
+    gstAmount: roundPaise(11499 - 11499 / 1.18),
+    componentType: 'Non-Consumable',
     rating: 4.93,
     reviewsCount: 37,
     stock: 20,
@@ -700,15 +701,13 @@ export const ATL_PRODUCTS: Product[] = [
     warehouseLocation: 'Ambala Cantt Depot',
     image: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80',
     shortDesc: 'Borosilicate 3.3 laboratory distillation apparatus, titration burettes, test tubes, heating mantle & safety ware.',
-    description: 'Conforms to CBSE and state board senior laboratory standards. Constructed from thermal shock-resistant Borosilicate 3.3 glass with standardized 24/40 ground glass joints for distillation, titration, refluxing, and chemical analysis.',
-    features: ['Class A ASTM calibrated volumetric flasks, graduated cylinders, and burettes', 'Thermal shock resistant Borosilicate 3.3 laboratory glass rated to 500°C', '24/40 Precision ground joints for leak-free chemical distillation', 'Complete with heavy cast-iron retort stands, clamps, and chemical splash goggles'],
+    description: 'Conforms to CBSE and state board senior laboratory standards. Constructed from thermal shock-resistant Borosilicate 3.3 glass with standardized 24/40 ground glass joints for distillation, titration, and analysis.',
+    features: ['Class A ASTM calibrated volumetric flasks, graduated cylinders, and burettes', 'Thermal shock resistant Borosilicate 3.3 glass rated to 500°C', '24/40 Precision ground joints for leak-free distillation', 'Includes heavy cast-iron retort stands, clamps, and splash goggles'],
     whatsInBox: ['1x 24/40 Borosilicate Distillation Column Set', '1x 500ml Round Bottom Flask & Liebig Condenser', '1x 50ml Precision Burette with PTFE Stopcock', '12x Borosilicate Test Tubes with Rack', '2x Chemical Splash Goggles & Nitrile Gloves'],
     nepAligned: true,
     atlCertified: true,
     warrantyMonths: 12
   },
-
-  // --- 10. MICROSCOPES & OPTICS ('microscopes-optics') ---
   {
     id: 'kit-opt-01',
     name: 'Research Binocular Biological Compound Microscope 1600X Lab Set',
@@ -716,6 +715,11 @@ export const ATL_PRODUCTS: Product[] = [
     gradeLevel: 'Class 11-12',
     price: 18999,
     originalPrice: 18999,
+    itemKind: 'product',
+    basePriceExclGst: roundPaise(18999 / 1.18),
+    gstRate: 18,
+    gstAmount: roundPaise(18999 - 18999 / 1.18),
+    componentType: 'Non-Consumable',
     rating: 4.97,
     reviewsCount: 51,
     stock: 18,
@@ -724,15 +728,13 @@ export const ATL_PRODUCTS: Product[] = [
     warehouseLocation: 'Ambala Cantt Depot',
     image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
     shortDesc: 'Professional 1600X optical compound microscope with dual LED illumination, mechanical stage & 5MP USB digital camera.',
-    description: 'Delivers crystal-clear magnification of cellular mitosis, microbiology specimens, and histology slides. Features an adjustable Siedentopf binocular head, coaxial coarse & fine focus, Abbe 1.25 NA condenser, and a 5MP USB digital eyepiece for live projection on classroom screens.',
-    features: ['Magnification range: 40X, 100X, 400X, 1000X, and 1600X with DIN achromatic optics', 'Coaxial coarse & fine focusing with 0.002mm division precision', 'Dual-layer mechanical stage with X-Y vernier caliper movement controls', 'Includes 5.0MP USB digital microscope camera with Windows/Mac measurement software'],
-    whatsInBox: ['1x Professional Binocular Microscope Body with 4x DIN Objectives (4X, 10X, 40X, 100X Oil)', '2x Pairs of Widefield Eyepieces (WF10X & WF16X)', '1x 5MP USB Digital Eyepiece Camera & Driver Software', '1x Immersion Oil Bottle & 50x Blank Prepared Slides'],
+    description: 'Delivers crystal-clear magnification of cellular mitosis, microbiology specimens, and histology slides. Features an adjustable Siedentopf binocular head, coaxial focus, Abbe 1.25 NA condenser, and 5MP USB camera.',
+    features: ['Magnification range: 40X to 1600X with DIN achromatic optics', 'Coaxial coarse & fine focusing with 0.002mm precision', 'Dual-layer mechanical stage with X-Y vernier controls', 'Includes 5.0MP USB digital microscope camera with software'],
+    whatsInBox: ['1x Binocular Microscope Body with 4x DIN Objectives', '2x Pairs of Widefield Eyepieces (WF10X & WF16X)', '1x 5MP USB Digital Eyepiece Camera', '1x Immersion Oil Bottle & 50x Slides'],
     nepAligned: true,
     atlCertified: true,
     warrantyMonths: 24
   },
-
-  // --- 11. EXPERIENTIAL MATHEMATICS LAB ('mathematics-lab') ---
   {
     id: 'kit-math-01',
     name: 'NEP Experiential Mathematics & Solid Geometry Manipulatives Kit',
@@ -740,6 +742,11 @@ export const ATL_PRODUCTS: Product[] = [
     gradeLevel: 'Class 6-8',
     price: 4899,
     originalPrice: 4899,
+    itemKind: 'product',
+    basePriceExclGst: roundPaise(4899 / 1.18),
+    gstRate: 18,
+    gstAmount: roundPaise(4899 - 4899 / 1.18),
+    componentType: 'Non-Consumable',
     rating: 4.9,
     reviewsCount: 43,
     stock: 35,
@@ -748,15 +755,17 @@ export const ATL_PRODUCTS: Product[] = [
     warehouseLocation: 'Hyderabad Central Logistics Hub',
     image: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80',
     shortDesc: 'Physical geometry apparatus: transparent 3D volume dissection sets, clinometers, Napier bones & algebraic tiles.',
-    description: 'Transforms abstract mathematics into tactile, intuitive understanding. Aligned with NEP 2020 mathematical inquiry pedagogy. Students physically verify Pythagoras theorem, volume equivalence (cylinder vs cone vs sphere), and coordinate geometry.',
-    features: ['Transparent hollow geometric solids demonstrating liquid volume ratios', 'Precision metal trigonometric clinometer for indirect height measurement', 'Color-coded magnetic algebraic tiles for polynomial factorization', 'Durable acrylic Pythagoras theorem verification balance apparatus'],
-    whatsInBox: ['14x Transparent Geometric Volume Solids with Filling Plugs', '1x Metal Clinometer with Heavy Base', '1x Set of 100 Magnetic Algebraic Tiles', '1x Napier Bones Set & Coordinate Grid Board'],
+    description: 'Transforms abstract mathematics into tactile intuition aligned with NEP 2020. Students verify Pythagoras theorem, volume equivalence, and coordinate geometry hands-on.',
+    features: ['Transparent hollow geometric solids for liquid volume ratios', 'Precision metal trigonometric clinometer', 'Color-coded magnetic algebraic tiles', 'Pythagoras theorem verification balance apparatus'],
+    whatsInBox: ['14x Transparent Geometric Volume Solids', '1x Metal Clinometer with Base', '1x Set of 100 Magnetic Algebraic Tiles', '1x Napier Bones Set & Coordinate Board'],
     nepAligned: true,
     atlCertified: true,
     warrantyMonths: 12
-  },
+  }
+];
 
-  // --- 12. CALIBRATION & BENCHMARK VERIFICATION ITEMS ---
+// Internal Calibration & Benchmark Verification Items (hidden from public customer Shop grid, preserved for backend/threshold tests)
+const BENCHMARK_VERIFICATION_ITEMS: Product[] = [
   {
     id: 'test-item-999',
     name: 'Starter Sensor & Resistor Module (₹999 Small Order Calibration)',
@@ -764,6 +773,10 @@ export const ATL_PRODUCTS: Product[] = [
     gradeLevel: 'Class 6-8',
     price: 849,
     originalPrice: 849,
+    itemKind: 'product',
+    basePriceExclGst: roundPaise(849 / 1.18),
+    gstRate: 18,
+    isBenchmarkItem: true,
     rating: 5.0,
     reviewsCount: 12,
     stock: 50,
@@ -771,10 +784,10 @@ export const ATL_PRODUCTS: Product[] = [
     sku: 'BALKI-TEST-0999',
     warehouseLocation: 'Hyderabad Central Logistics Hub',
     image: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=800&q=80',
-    shortDesc: 'Calibrated benchmark product resulting in exactly ₹999.00 order total with 18% GST and standard shipping.',
+    shortDesc: 'Calibrated benchmark product resulting in ₹999.00 order total with 18% GST and standard shipping.',
     description: 'Precision test bundle for verifying Small Order automatic checkout path (< ₹5,000 threshold).',
-    features: ['Evaluates to exact ₹999 final amount with statutory 18% IGST and shipping', 'Automatic payment gateway routing verification', 'Small Order Razorpay staging pipeline compatible'],
-    whatsInBox: ['1x Sensor calibration module', '1x Resistor precision pack', '1x Quick reference test card'],
+    features: ['Evaluates to ₹999 final amount with 18% IGST and shipping'],
+    whatsInBox: ['1x Sensor calibration module'],
     nepAligned: true,
     atlCertified: true,
     warrantyMonths: 12
@@ -786,6 +799,10 @@ export const ATL_PRODUCTS: Product[] = [
     gradeLevel: 'Class 9-10',
     price: 4999,
     originalPrice: 4999,
+    itemKind: 'product',
+    basePriceExclGst: roundPaise(4999 / 1.18),
+    gstRate: 18,
+    isBenchmarkItem: true,
     rating: 5.0,
     reviewsCount: 15,
     stock: 40,
@@ -793,10 +810,10 @@ export const ATL_PRODUCTS: Product[] = [
     sku: 'BALKI-TEST-4999',
     warehouseLocation: 'Hyderabad Central Logistics Hub',
     image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80',
-    shortDesc: 'Calibrated benchmark product resulting in exactly ₹4,999.00 order total with 18% GST and free insured shipping.',
+    shortDesc: 'Calibrated benchmark product resulting in ₹4,999.00 order total with free insured shipping.',
     description: 'Precision test bundle for verifying upper bound of Small Order automatic payment checkout (< ₹5,000 threshold).',
-    features: ['Evaluates to exact ₹4,999.00 final amount (highest small order value)', 'Automatic payment checkout path active', 'Prepared for Razorpay payment integration without owner approval required'],
-    whatsInBox: ['2x High-torque digital servos', '1x Multi-channel PCA9685 driver', '1x Power step-down BEC'],
+    features: ['Evaluates to ₹4,999.00 final amount'],
+    whatsInBox: ['2x High-torque digital servos'],
     nepAligned: true,
     atlCertified: true,
     warrantyMonths: 12
@@ -808,6 +825,10 @@ export const ATL_PRODUCTS: Product[] = [
     gradeLevel: 'Class 11-12',
     price: 5000,
     originalPrice: 5000,
+    itemKind: 'product',
+    basePriceExclGst: roundPaise(5000 / 1.18),
+    gstRate: 18,
+    isBenchmarkItem: true,
     rating: 5.0,
     reviewsCount: 18,
     stock: 35,
@@ -815,10 +836,10 @@ export const ATL_PRODUCTS: Product[] = [
     sku: 'BALKI-TEST-5000',
     warehouseLocation: 'Hyderabad Central Logistics Hub',
     image: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80',
-    shortDesc: 'Calibrated benchmark product resulting in exactly ₹5,000.00 order total with 18% GST and free insured shipping.',
-    description: 'Precision test bundle for verifying exact ₹5,000 threshold requirement: exactly ₹5,000 MUST require owner approval.',
-    features: ['Evaluates to exact ₹5,000.00 final amount', 'Triggers "Request Owner Approval" flow as mandated', 'Stores request in Firestore with approvalStatus: PENDING and paymentStatus: NOT_STARTED'],
-    whatsInBox: ['1x Bench microcontroller station', '1x Shielded interface harness', '1x Calibration certificate'],
+    shortDesc: 'Calibrated benchmark product resulting in ₹5,000.00 exact threshold order total.',
+    description: 'Precision test bundle for verifying exact ₹5,000 threshold requirement.',
+    features: ['Evaluates to exact ₹5,000.00 final amount'],
+    whatsInBox: ['1x Bench microcontroller station'],
     nepAligned: true,
     atlCertified: true,
     warrantyMonths: 12
@@ -830,6 +851,10 @@ export const ATL_PRODUCTS: Product[] = [
     gradeLevel: 'Class 11-12',
     price: 5500,
     originalPrice: 5500,
+    itemKind: 'product',
+    basePriceExclGst: roundPaise(5500 / 1.18),
+    gstRate: 18,
+    isBenchmarkItem: true,
     rating: 5.0,
     reviewsCount: 22,
     stock: 30,
@@ -837,24 +862,35 @@ export const ATL_PRODUCTS: Product[] = [
     sku: 'BALKI-TEST-5500',
     warehouseLocation: 'Hyderabad Central Logistics Hub',
     image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80',
-    shortDesc: 'Calibrated benchmark product resulting in exactly ₹5,500.00 order total with 18% GST and free insured shipping.',
+    shortDesc: 'Calibrated benchmark product resulting in ₹5,500.00 high-value order total.',
     description: 'Precision test bundle for verifying Large Order approval workflow above threshold (₹5,500).',
-    features: ['Evaluates to exact ₹5,500.00 final amount', 'Requires owner approval with zero payment collected', 'Displays confirmation screen with team review notification'],
-    whatsInBox: ['1x Autonomous robotic controller', '1x 2D Lidar navigation sensor', '1x Telemetry transceiver'],
+    features: ['Evaluates to ₹5,500.00 final amount'],
+    whatsInBox: ['1x Autonomous robotic controller'],
     nepAligned: true,
     atlCertified: true,
     warrantyMonths: 12
   }
 ];
 
-export const ATL_INVENTORY: InventoryItem[] = ATL_PRODUCTS.map(p => ({
+export const ATL_INDIVIDUAL_PRODUCTS: Product[] = [
+  ...QUOTATION_INDIVIDUAL_PRODUCTS,
+  ...STANDALONE_VERIFIED_KITS
+];
+
+export const ATL_PRODUCTS: Product[] = [
+  ...ATL_PACKAGES,
+  ...ATL_INDIVIDUAL_PRODUCTS,
+  ...BENCHMARK_VERIFICATION_ITEMS
+];
+
+export const ATL_INVENTORY: InventoryItem[] = ATL_PRODUCTS.filter((p) => !p.isBenchmarkItem).map((p) => ({
   sku: p.sku,
   name: p.name,
   category: p.category,
   currentStock: p.stock,
   minimumThreshold: p.minStockAlert,
   warehouse: p.warehouseLocation,
-  unitCost: Math.round(p.price * 0.75),
+  unitCost: roundPaise(p.price * 0.75),
   sellingPrice: p.price,
   lastRestocked: '2026-10-10',
   status: p.stock <= p.minStockAlert ? 'Low Stock' : 'In Stock'

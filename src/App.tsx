@@ -246,6 +246,10 @@ function AppContent() {
 
   // Cart Handlers
   const handleAddToCart = (product: Product, quantity = 1) => {
+    if (product.priceRequiresConfirmation || product.price <= 0) {
+      setIsB2BOpen(true);
+      return;
+    }
     setCartItems(prev => {
       const existing = prev.find(item => item.product.id === product.id);
       if (existing) {
@@ -261,6 +265,10 @@ function AppContent() {
   };
 
   const handleBuyNow = (product: Product, quantity = 1) => {
+    if (product.priceRequiresConfirmation || product.price <= 0) {
+      setIsB2BOpen(true);
+      return;
+    }
     setCartItems(prev => {
       const existing = prev.find(item => item.product.id === product.id);
       if (existing) {
@@ -512,9 +520,13 @@ function AppContent() {
 
         {activeTab === 'quotations' && (
           <QuotationsSection
-            onOpenB2BModal={() => setIsB2BOpen(true)}
+            openB2BModal={() => setIsB2BOpen(true)}
             onAddToCart={handleAddToCart}
-            onBuyNow={handleBuyNow}
+            setActiveTab={setActiveTab}
+            onExploreCategory={(cat) => {
+              setStoreCategory(cat);
+              setActiveTab('store');
+            }}
           />
         )}
 
@@ -651,6 +663,7 @@ function AppContent() {
         onClose={() => setSelectedProduct(null)}
         onAddToCart={handleAddToCart}
         onBuyNow={handleBuyNow}
+        openB2BModal={() => setIsB2BOpen(true)}
       />
 
       <B2BPortalModal

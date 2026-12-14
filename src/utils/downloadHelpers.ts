@@ -1,4 +1,5 @@
 import { Product, Course, InventoryItem, Order, CaseStudyBlog, RentalBooking } from '../types';
+import { formatInr, getProductKindLabel } from './formatCurrency';
 
 /**
  * Universal browser file downloader using Blob and anchor download attribute
@@ -346,39 +347,46 @@ export function downloadTaxInvoice(order: Order) {
       </tr>
     </thead>
     <tbody>
-      ${order.items.map(item => `
+      ${order.items.map(item => {
+        const kindLabel = getProductKindLabel(item.product.itemKind, item.product.category);
+        return `
         <tr>
-          <td><strong>${item.product.name}</strong><br><span style="font-size: 10px; color: #64748b;">${item.product.gradeLevel} • 12-Mo Warranty</span></td>
+          <td>
+            <span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:9px;font-weight:700;text-transform:uppercase;margin-bottom:3px;${kindLabel === 'Complete Package' ? 'background:#e0e7ff;color:#3730a3;' : 'background:#cffafe;color:#155e75;'}">${kindLabel}</span><br>
+            <strong>${item.product.name}</strong><br>
+            <span style="font-size: 10px; color: #64748b;">${item.product.gradeLevel} • 12-Mo Warranty</span>
+          </td>
           <td>${item.product.sku}</td>
           <td style="text-align: center;">${item.quantity}</td>
-          <td style="text-align: right;">₹${item.product.price.toLocaleString('en-IN')}</td>
-          <td style="text-align: right;">₹${(item.product.price * item.quantity).toLocaleString('en-IN')}</td>
+          <td style="text-align: right;">${formatInr(item.product.price)}</td>
+          <td style="text-align: right;">${formatInr(item.product.price * item.quantity)}</td>
         </tr>
-      `).join('')}
+      `;
+      }).join('')}
     </tbody>
   </table>
 
   <div class="totals">
     <div class="totals-row">
       <span>Taxable Value (Excl. GST):</span>
-      <span>₹${order.subtotal.toLocaleString('en-IN')}</span>
+      <span>${formatInr(order.subtotal)}</span>
     </div>
     <div class="totals-row">
       <span>Integrated GST (IGST 18%):</span>
-      <span>₹${order.gstAmount.toLocaleString('en-IN')}</span>
+      <span>${formatInr(order.gstAmount)}</span>
     </div>
     <div class="totals-row">
       <span>Shipping & Transit Insurance:</span>
-      <span>${order.shippingFee === 0 ? 'FREE' : `₹${order.shippingFee}`}</span>
+      <span>${order.shippingFee === 0 ? 'FREE' : formatInr(order.shippingFee)}</span>
     </div>
     ${order.discount > 0 ? `
     <div class="totals-row" style="color: #059669; font-weight: bold;">
       <span>Discount Applied:</span>
-      <span>-₹${order.discount.toLocaleString('en-IN')}</span>
+      <span>-${formatInr(order.discount)}</span>
     </div>` : ''}
     <div class="totals-row grand-total">
       <span>Total Invoice Amount:</span>
-      <span>₹${order.totalAmount.toLocaleString('en-IN')}</span>
+      <span>${formatInr(order.totalAmount)}</span>
     </div>
   </div>
 
@@ -654,33 +662,40 @@ export function downloadOrderRequestSummary(request: any) {
       </tr>
     </thead>
     <tbody>
-      ${(request.requestedProducts || []).map((item: any) => `
+      ${(request.requestedProducts || []).map((item: any) => {
+        const kindLabel = getProductKindLabel(item.itemKind);
+        const unitPrice = item.estimatedUnitPrice || item.price || 0;
+        return `
         <tr>
-          <td><strong>${item.productName || item.name}</strong></td>
+          <td>
+            <span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:9px;font-weight:700;text-transform:uppercase;margin-bottom:3px;${kindLabel === 'Complete Package' ? 'background:#e0e7ff;color:#3730a3;' : 'background:#cffafe;color:#155e75;'}">${kindLabel}</span><br>
+            <strong>${item.productName || item.name}</strong>
+          </td>
           <td style="text-align: center;">${item.quantity}</td>
-          <td style="text-align: right;">₹${(item.estimatedUnitPrice || item.price || 0).toLocaleString('en-IN')}</td>
-          <td style="text-align: right;">₹${((item.estimatedUnitPrice || item.price || 0) * item.quantity).toLocaleString('en-IN')}</td>
+          <td style="text-align: right;">${formatInr(unitPrice)}</td>
+          <td style="text-align: right;">${formatInr(unitPrice * item.quantity)}</td>
         </tr>
-      `).join('')}
+      `;
+      }).join('')}
     </tbody>
   </table>
 
   <div class="totals">
     <div class="totals-row">
       <span>Taxable Value (Excl. GST):</span>
-      <span>₹${(request.subtotal || 0).toLocaleString('en-IN')}</span>
+      <span>${formatInr(request.subtotal || 0)}</span>
     </div>
     <div class="totals-row">
       <span>Included 18% GST (Indian Standard):</span>
-      <span>₹${(request.taxAmount || 0).toLocaleString('en-IN')}</span>
+      <span>${formatInr(request.taxAmount || 0)}</span>
     </div>
     <div class="totals-row">
       <span>Insured School Delivery:</span>
-      <span>${request.shippingCharges === 0 ? 'FREE' : `₹${request.shippingCharges}`}</span>
+      <span>${request.shippingCharges === 0 ? 'FREE' : formatInr(request.shippingCharges || 0)}</span>
     </div>
     <div class="totals-row grand-total">
       <span>Total Requested Amount:</span>
-      <span>₹${(request.requestedAmount || request.finalAmount || 0).toLocaleString('en-IN')}</span>
+      <span>${formatInr(request.requestedAmount || request.finalAmount || 0)}</span>
     </div>
   </div>
 

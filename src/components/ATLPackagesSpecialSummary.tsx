@@ -80,11 +80,18 @@ export const ATLPackagesSpecialSummary: React.FC<ATLPackagesSpecialSummaryProps>
     const grandTotalRounded = Math.round(pkg.grandTotal);
     const pkgProduct: Product = {
       id: `pkg-prod-${pkgLetter}`,
-      name: `${pkg.code} – ${pkg.title} (${pkg.lineItemsCount} Items Complete Lab Solution)`,
+      name: `${pkg.code} – ${pkg.title} (${pkg.lineItemsCount} Items)`,
       category: 'atl-packages',
       gradeLevel: 'All Grades',
       price: grandTotalRounded,
       originalPrice: grandTotalRounded,
+      itemKind: 'package',
+      basePriceExclGst: pkg.subTotal,
+      gstRate: pkg.gstRate,
+      gstAmount: pkg.gstAmount,
+      packageCode: pkgLetter.toUpperCase() as 'A' | 'B' | 'C' | 'D' | 'E',
+      quotationNo: pkg.quotationNo,
+      packageLineItemsCount: pkg.lineItemsCount,
       rating: 4.95,
       reviewsCount: 160,
       stock: 25,
@@ -92,18 +99,18 @@ export const ATLPackagesSpecialSummary: React.FC<ATLPackagesSpecialSummaryProps>
       sku: canonicalSkuMap[pkgLetter] || `BALKI-ATL-${pkg.code.replace(' ', '-')}`,
       warehouseLocation: 'Hyderabad Central Logistics Hub',
       image: pkg.id === 'pkg-d' 
-        ? '/src/assets/images/printer_prototyping_kit_1792018815179.jpg'
+        ? '/products/creality_k1c_3d_printer.png'
         : pkg.id === 'pkg-c'
-        ? '/src/assets/images/ai_vision_kit_1792018815040.jpg'
+        ? '/products/meta_quest_3s_vr.png'
         : pkg.id === 'pkg-b'
-        ? '/src/assets/images/robotics_automation_kit_1792018814223.jpg'
+        ? '/products/ev_educational_prototyping_kit.png'
         : pkg.id === 'pkg-a'
-        ? '/src/assets/images/iot_electronics_kit_1792018814258.jpg'
-        : '/src/assets/images/atl_turnkey_lab_1792018813842.jpg',
+        ? '/products/arduino_uno_r4_minima.png'
+        : 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
       shortDesc: `${pkg.scope} Official AIM ATL Equipment Guidelines (2026) verified package. Includes all ${pkg.lineItemsCount} items with 18% GST and 12-month warranty.`,
       description: `${pkg.title} comprises ${pkg.lineItemsCount} strictly conforming items approved for Atal Tinkering Laboratories across India under NITI Aayog guidelines. Net institutional subtotal: ₹${pkg.subTotal.toLocaleString('en-IN')}, GST @ 18%: ₹${pkg.gstAmount.toLocaleString('en-IN')}, Grand Total: ₹${pkg.grandTotal.toLocaleString('en-IN')}.`,
       features: pkg.highlights,
-      whatsInBox: pkg.lineItems.slice(0, 10).map(it => `${it.qty}x ${it.offeredMakeModel}`),
+      whatsInBox: pkg.lineItems.map(it => `S.No ${it.sNo}: ${it.qty}x ${it.offeredMakeModel}`),
       nepAligned: true,
       atlCertified: true,
       warrantyMonths: 12
