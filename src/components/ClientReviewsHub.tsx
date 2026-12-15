@@ -213,7 +213,7 @@ export const ClientReviewsHub: React.FC<ClientReviewsHubProps> = ({
   });
 
   return (
-    <section className="bg-gradient-to-b from-slate-50 to-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-8 my-10">
+    <section id="client-reviews" className="scroll-mt-24 bg-gradient-to-b from-slate-50 to-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-8 my-10">
       {/* Header with Title and Add Review CTA */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200">
         <div>

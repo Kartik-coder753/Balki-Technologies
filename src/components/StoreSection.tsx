@@ -97,6 +97,7 @@ export const StoreSection: React.FC<StoreSectionProps> = ({
       setExternalCategory(cat);
     }
     setCurrentPage(1);
+    setShowAllItems(false);
   };
 
   React.useEffect(() => {
@@ -294,60 +295,71 @@ export const StoreSection: React.FC<StoreSectionProps> = ({
           Sections:
         </span>
         <div className="flex items-center gap-2 text-xs shrink-0">
-          <a
-            href="#robocup-special-mention"
-            className="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-black border border-amber-400 hover:bg-amber-400 transition-colors flex items-center gap-1.5 shadow-xs shrink-0"
+          <button
+            type="button"
+            onClick={() => document.getElementById('robocup-special-mention')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            className="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-black border border-amber-400 hover:bg-amber-400 active:scale-95 transition-all flex items-center gap-1.5 shadow-xs shrink-0 cursor-pointer"
           >
             <Zap className="w-3.5 h-3.5 fill-slate-950 text-slate-950" />
             <span>ROBOCUP 2027 Hackathon</span>
-          </a>
+          </button>
 
-          <a
-            href="#products-catalogue"
-            className="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-bold hover:bg-slate-800 transition-colors flex items-center gap-1.5 shrink-0"
+          <button
+            type="button"
+            onClick={() => document.getElementById('products-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            className="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-bold hover:bg-slate-800 active:scale-95 transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <Boxes className="w-3.5 h-3.5 text-amber-400" />
             <span>Products Catalogue · Packages ({completePackages.length})</span>
-          </a>
+          </button>
 
-          <a
-            href="#individual-shop"
-            className="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 font-bold border border-amber-200/80 hover:bg-amber-100 transition-colors flex items-center gap-1.5 shrink-0"
+          <button
+            type="button"
+            onClick={() => document.getElementById('individual-shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            className="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 font-bold border border-amber-200/80 hover:bg-amber-100 active:scale-95 transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <ShoppingCart className="w-3.5 h-3.5 text-amber-600" />
             <span>Shop · Individual Products ({individualProducts.length})</span>
-          </a>
+          </button>
 
-          <a
-            href="#flagship-spotlight"
-            className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 transition-colors flex items-center gap-1.5 shrink-0"
+          <button
+            type="button"
+            onClick={() => document.getElementById('flagship-spotlight')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 active:scale-95 transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-600" />
             <span>Flagship Lab</span>
-          </a>
+          </button>
 
-          <a
-            href="#client-reviews"
-            className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 transition-colors flex items-center gap-1.5 shrink-0"
+          <button
+            type="button"
+            onClick={() => document.getElementById('client-reviews')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 active:scale-95 transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <GraduationCap className="w-3.5 h-3.5 text-amber-600" />
             <span>School Reviews</span>
-          </a>
+          </button>
 
-          <a
-            href="#case-studies-blogs"
-            className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 transition-colors flex items-center gap-1.5 shrink-0"
+          <button
+            type="button"
+            onClick={() => document.getElementById('case-studies-blogs')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 active:scale-95 transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <BookOpen className="w-3.5 h-3.5 text-amber-600" />
             <span>Case Studies</span>
-          </a>
+          </button>
         </div>
       </div>
 
       {/* Special Mention Section: National ROBOCUP Hackathon 2026-27 */}
       <RobocupSpecialMentionSection
         setActiveTab={setActiveTab || onNavigate}
-        onExploreCategory={(cat) => updateCategory(cat as ProductCategory)}
+        onExploreCategory={(cat) => {
+          updateCategory(cat as ProductCategory);
+          setTimeout(() => {
+            document.getElementById('individual-shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 80);
+        }}
         openB2BModal={openB2BModal}
       />
 
@@ -432,19 +444,26 @@ export const StoreSection: React.FC<StoreSectionProps> = ({
           </div>
         </div>
 
-        {/* Category Filter Tabs (Individual Products Only) */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 scroll-smooth touch-pan-x">
+        {/* Category Filter Tabs (Individual Products Only) — Responsive Wrapping Layout */}
+        <div
+          role="tablist"
+          aria-label="Individual Shop Categories"
+          className="flex flex-wrap items-center gap-2 pb-1"
+        >
           {shopCategories.map((cat) => {
-            const isActive = (activeCategory === 'atl-packages' ? 'all' : activeCategory) === cat.id;
+            const effectiveCat = activeCategory === 'atl-packages' ? 'all' : activeCategory;
+            const isActive = effectiveCat === cat.id;
             return (
               <button
                 key={cat.id}
                 type="button"
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => updateCategory(cat.id)}
-                className={`px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all shrink-0 min-h-[38px] flex items-center cursor-pointer ${
+                className={`px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all active:scale-95 min-h-[38px] flex items-center cursor-pointer ${
                   isActive
-                    ? 'bg-amber-600 text-white shadow-md'
-                    : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+                    ? 'bg-amber-600 text-white shadow-md ring-2 ring-amber-500/25'
+                    : 'bg-white text-slate-700 hover:bg-amber-50 hover:text-amber-900 hover:border-amber-300 border border-slate-200'
                 }`}
               >
                 {cat.label}
@@ -452,6 +471,40 @@ export const StoreSection: React.FC<StoreSectionProps> = ({
             );
           })}
         </div>
+
+        {/* Real-time Active Category / Filter Summary Strip */}
+        {(activeCategory !== 'all' && activeCategory !== 'atl-packages') ||
+        selectedGrade !== 'All Grades' ||
+        selectedComponentType !== 'All' ||
+        inStockOnly ||
+        searchQuery.trim() ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-amber-50/90 border border-amber-200/90 text-xs">
+            <div className="flex flex-wrap items-center gap-2 text-amber-950 font-medium">
+              <span>
+                Active View:{' '}
+                <strong className="font-bold">
+                  {shopCategories.find((c) => c.id === activeCategory)?.label || 'All Individual Products'}
+                </strong>
+              </span>
+              <span className="text-amber-700 font-bold">
+                • {filteredIndividualProducts.length} matching item{filteredIndividualProducts.length === 1 ? '' : 's'}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                updateCategory('all');
+                setSelectedGrade('All Grades');
+                setSelectedComponentType('All');
+                setInStockOnly(false);
+                setSearchQuery?.('');
+              }}
+              className="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-[11px] transition-colors cursor-pointer"
+            >
+              Show All ({individualProducts.length})
+            </button>
+          </div>
+        ) : null}
 
         {/* Sub-Filters: Grade Level, Component Type, Stock & Sort */}
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs">

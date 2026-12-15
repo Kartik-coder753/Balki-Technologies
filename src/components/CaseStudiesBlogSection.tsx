@@ -42,7 +42,7 @@ export const CaseStudiesBlogSection: React.FC<CaseStudiesBlogSectionProps> = ({
   });
 
   return (
-    <section id="case-studies-blogs" className="rounded-3xl bg-slate-50 border border-slate-200/90 p-6 md:p-10 my-10 space-y-8">
+    <section id="case-studies-blogs" className="scroll-mt-24 rounded-3xl bg-slate-50 border border-slate-200/90 p-6 md:p-10 my-10 space-y-8">
       
       {/* Section Header Banner with Content-Related Background */}
       <div className="relative rounded-3xl overflow-hidden bg-slate-950 text-white p-6 md:p-10 border border-slate-800 shadow-xl flex flex-col md:flex-row md:items-end justify-between gap-6">

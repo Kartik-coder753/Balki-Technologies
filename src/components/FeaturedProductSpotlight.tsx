@@ -77,7 +77,7 @@ export const FeaturedProductSpotlight: React.FC<FeaturedProductSpotlightProps> =
   ];
 
   return (
-    <section id="flagship-spotlight" className="relative rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-lg overflow-hidden my-6 sm:my-10">
+    <section id="flagship-spotlight" className="scroll-mt-24 relative rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-lg overflow-hidden my-6 sm:my-10">
       {/* Decorative Top Banner */}
       <div className="relative bg-gradient-to-r from-amber-600 via-amber-500 to-orange-600 text-white px-4 sm:px-6 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-2.5 text-xs font-semibold overflow-hidden">
         <img

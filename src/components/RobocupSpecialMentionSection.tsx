@@ -117,7 +117,7 @@ export const RobocupSpecialMentionSection: React.FC<RobocupSpecialMentionSection
   return (
     <section 
       id="robocup-special-mention" 
-      className="relative rounded-3xl bg-[#050B1D] text-white border border-[#00D4E8]/35 shadow-2xl overflow-hidden p-4 sm:p-8 lg:p-11 space-y-10"
+      className="scroll-mt-24 relative rounded-3xl bg-[#050B1D] text-white border border-[#00D4E8]/35 shadow-2xl overflow-hidden p-4 sm:p-8 lg:p-11 space-y-10"
     >
       {/* Layered Deep Navy, Cyan, Electric Blue & Golden Ambient Lighting */}
       <div

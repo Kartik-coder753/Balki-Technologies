@@ -148,6 +148,10 @@ function AppContent() {
   }, [currentUser]);
 
   const handleSelectTab = (tab: NavTab) => {
+    if (tab === 'home') {
+      setStoreCategory('all');
+    }
+
     if (currentUser) {
       setActiveTab(tab);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -481,7 +485,7 @@ function AppContent() {
         {activeTab === 'home' && (
           <StoreSection
             products={products}
-            selectedCategory="all"
+            selectedCategory={storeCategory}
             setSelectedCategory={setStoreCategory}
             searchQuery={searchQuery}
             setSearchQuery={setSearchQuery}

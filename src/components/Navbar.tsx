@@ -587,8 +587,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     setIsMobileSearchActive(false);
     setActiveTab('store');
     setTimeout(() => {
-      const el = document.getElementById('products-catalog');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      const el = document.getElementById('individual-shop') || document.getElementById('products-catalogue');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 150);
   };
 

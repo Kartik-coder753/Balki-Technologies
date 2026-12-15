@@ -356,7 +356,7 @@ export const ProductsCatalogueSection: React.FC<ProductsCatalogueSectionProps> =
   };
 
   return (
-    <section id="products-catalogue" className="pt-4 space-y-6">
+    <section id="products-catalogue" className="pt-4 space-y-6 scroll-mt-24">
       {/* Section Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-slate-200">
         <div className="space-y-2 max-w-3xl">
