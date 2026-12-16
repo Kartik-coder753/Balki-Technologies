@@ -158,11 +158,11 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
         {/* Author & Reader Action Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 py-4 px-5 rounded-2xl bg-[#101B32] border border-[#1E2E52]">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-full overflow-hidden border border-[#00D4FF]/40 bg-[#080F20] shrink-0">
+            <div className="w-16 h-11 rounded-xl overflow-hidden border border-[#00D4FF]/40 bg-white p-1 shrink-0 flex items-center justify-center">
               <BlogImage
-                src="/balki-logo.jpg"
+                src="/assets/aistudio/WhatsApp_Image_2026-12-11_at_1.14.05_PM_4a08a210.jpeg"
                 alt={article.author}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
                 fallbackLabel={article.author}
               />
             </div>

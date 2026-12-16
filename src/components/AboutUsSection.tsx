@@ -288,8 +288,8 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({
           onError={(e) => { e.currentTarget.style.display = 'none'; }}
           className="absolute inset-0 w-full h-full object-cover opacity-8 mix-blend-multiply pointer-events-none"
         />
-        <div className="relative z-10 w-24 h-24 sm:w-32 sm:h-32 shrink-0 bg-white rounded-3xl shadow-md border border-amber-200 flex items-center justify-center p-3">
-          <BalkiLogo type="icon" className="w-full h-full" />
+        <div className="relative z-10 w-44 sm:w-56 h-20 sm:h-24 shrink-0 bg-white rounded-2xl shadow-md border border-amber-200 flex items-center justify-center px-3 py-2">
+          <BalkiLogo type="full" variant="light" className="h-full w-auto" />
         </div>
         <div className="relative z-10 space-y-3 flex-1 text-center md:text-left">
           <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900">

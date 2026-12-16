@@ -34,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, openB2BModal }) =>
           <div className="space-y-4">
             <div className="space-y-1.5">
               <BalkiLogo type="full" variant="dark" />
-              <p className="text-[10px] text-slate-400 font-bold tracking-[0.2em] pl-15">PVT. LTD.</p>
+              <p className="text-[10px] text-slate-400 font-bold tracking-[0.2em] pl-1">PVT. LTD.</p>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
               Building India's most complete STEM education ecosystem — a single, grade-progressive robotics and electronics kit line (Classes 3–12) designed to meet ATL and NEP 2020 requirements across India's 50,000+ mandated ATL Labs.

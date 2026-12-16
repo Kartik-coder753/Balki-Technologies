@@ -678,8 +678,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
       const logoUrl =
         typeof window !== 'undefined' && window.location?.origin
-          ? `${window.location.origin}/balki-logo.jpg`
-          : '/balki-logo.jpg';
+          ? `${window.location.origin}/assets/aistudio/WhatsApp_Image_2026-12-11_at_1.14.05_PM_4a08a210.jpeg`
+          : '/assets/aistudio/WhatsApp_Image_2026-12-11_at_1.14.05_PM_4a08a210.jpeg';
 
       const options = {
         key: rzpKeyId,

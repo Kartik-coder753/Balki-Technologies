@@ -61,11 +61,11 @@ export const SocialPostCard: React.FC<SocialPostProps> = ({
         {/* Card Header */}
         <div className="p-4 sm:p-5 flex items-center justify-between gap-3 border-b border-[#1E2E52]">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-full overflow-hidden border border-[#1E2E52] bg-[#080F20] shrink-0">
+            <div className="w-16 h-10 rounded-xl overflow-hidden border border-[#1E2E52] bg-white px-1.5 py-1 shrink-0 flex items-center justify-center">
               <BlogImage
-                src="/balki-logo.jpg"
+                src="/assets/aistudio/WhatsApp_Image_2026-12-11_at_1.14.05_PM_4a08a210.jpeg"
                 alt={accountName}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
                 fallbackLabel="Balki"
               />
             </div>

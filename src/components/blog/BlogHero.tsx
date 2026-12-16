@@ -162,11 +162,11 @@ export const BlogHero: React.FC<BlogHeroProps> = ({ onExplore }) => {
                   Mechatronics, Embedded AI & ATL Curriculum
                 </div>
               </div>
-              <div className="w-11 h-11 rounded-xl overflow-hidden border border-[#1E2E52] shrink-0 bg-[#080F20]">
+              <div className="w-24 h-11 rounded-xl overflow-hidden border border-[#1E2E52] shrink-0 bg-white px-2 py-1 flex items-center justify-center">
                 <BlogImage
-                  src="/balki-logo.jpg"
+                  src="/assets/aistudio/WhatsApp_Image_2026-12-11_at_1.14.05_PM_4a08a210.jpeg"
                   alt="Balki Technologies"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                   fallbackLabel="Balki"
                 />
               </div>

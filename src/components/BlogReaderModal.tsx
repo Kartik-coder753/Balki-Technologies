@@ -104,11 +104,11 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
 
           <div className="flex items-center justify-between py-4 border-y border-[#1E2E52]">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full overflow-hidden border border-[#1E2E52] bg-[#101B32]">
+              <div className="w-16 h-10 rounded-xl overflow-hidden border border-[#1E2E52] bg-white px-1.5 py-1 flex items-center justify-center">
                 <BlogImage
-                  src="/balki-logo.jpg"
+                  src="/assets/aistudio/WhatsApp_Image_2026-12-11_at_1.14.05_PM_4a08a210.jpeg"
                   alt={article.author}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                   fallbackLabel={article.author}
                 />
               </div>
